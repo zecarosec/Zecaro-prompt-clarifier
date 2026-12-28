@@ -1,0 +1,24 @@
+# Personal working data of the skill project (never part of the public repository)
+/artifacts/
+/runs/
+/runs/versions/
+/building/
+/sources/
+/state.json
+/WTF.md
+
+# Build output and backups
+*.zip
+*.bak
+*.bak-*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Python bytecode
+__pycache__/
+*.pyc

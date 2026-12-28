@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Translations are up to date
+        run: bash docs/docs-sync.sh
+
+      - name: Shell syntax
+        run: |
+          for f in install/*.sh docs/*.sh; do bash -n "$f"; done
+
+      - name: Python syntax
+        run: python3 -m py_compile prompt-clarifier/scripts/calendar.py
+
+      - name: JSON is valid
+        run: python3 -m json.tool prompt-clarifier/templates/analysis-questions.schema.json > /dev/null
+
+      - name: Install smoke test
+        run: |
+          target="$RUNNER_TEMP/skills-root"
+          data="$RUNNER_TEMP/pc-data"
+          bash install/install.sh --to "$target" --data "$data"
+          test -f "$target/prompt-clarifier/SKILL.md"
+          test -f "$data/runs/journal.md"
+          test -d "$data/sources/inputs"
+          test -d "$data/artifacts"
+          ! grep -q '\[data folder\]' "$target/prompt-clarifier/SKILL.md"
+          grep -q "Data folder: \`$data\`" "$target/prompt-clarifier/SKILL.md"
+
+      - name: No personal paths
+        run: |
+          if grep -rInE '([Cc]:[\\/]Users[\\/][A-Za-z]|/home/[a-z])' --exclude-dir=.git --exclude-dir=.github . ; then
+            echo "personal path found"; exit 1
+          fi

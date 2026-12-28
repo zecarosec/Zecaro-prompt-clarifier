@@ -1,0 +1,17 @@
+# Documentation translations (en -> ru, de, fr, es, it).
+#
+# Source of truth - the English documents: README.md, docs/INSTALL.md, docs/USAGE.md,
+# docs/HOW-IT-WORKS.md, docs/AGENT-INSTALL.md.
+# Translations live in docs/<lang>/<document name> (ru, de, fr, es, it).
+#
+# Columns (tab-separated):
+#   source  sha256_of_source  structure_of_source  ru  de  fr  es  it
+#
+# After editing an English source: update the translations in every language and run
+#   bash docs/docs-sync.sh --stamp [DOCUMENT ...]
+# Check: bash docs/docs-sync.sh - exit code 1 when there are issues.
+README.md	ea13cb7eb4be322fbcef98c0ac4fad5fd6e91b0241f4275ff274d8b0c74b4760	H:1222222|F:6	docs/ru/README.md	docs/de/README.md	docs/fr/README.md	docs/es/README.md	docs/it/README.md
+docs/INSTALL.md	e1cfa596622c6dd44e9e1c3d152f6ae120302873ff659e8bdfafb13295d0308c	H:1222222222222|F:18	docs/ru/INSTALL.md	docs/de/INSTALL.md	docs/fr/INSTALL.md	docs/es/INSTALL.md	docs/it/INSTALL.md
+docs/USAGE.md	3c46f61ce1c48e42be1f20c736cc9b955197f0fe63e6462e32f83dae2cf13fff	H:1222222|F:0	docs/ru/USAGE.md	docs/de/USAGE.md	docs/fr/USAGE.md	docs/es/USAGE.md	docs/it/USAGE.md
+docs/HOW-IT-WORKS.md	4c1a3cd5fa89151e15b39cfa5cb8dfad57d3b1648620bf11d35eaddbe10587da	H:1222222|F:0	docs/ru/HOW-IT-WORKS.md	docs/de/HOW-IT-WORKS.md	docs/fr/HOW-IT-WORKS.md	docs/es/HOW-IT-WORKS.md	docs/it/HOW-IT-WORKS.md
+docs/AGENT-INSTALL.md	b2cb63a36dbc079176461c0a57272be6fa511adbed4e05e28ff07485f3ca1b19	H:122|F:4	docs/ru/AGENT-INSTALL.md	docs/de/AGENT-INSTALL.md	docs/fr/AGENT-INSTALL.md	docs/es/AGENT-INSTALL.md	docs/it/AGENT-INSTALL.md

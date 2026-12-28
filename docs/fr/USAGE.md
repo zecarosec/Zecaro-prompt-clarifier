@@ -1,0 +1,42 @@
+# Utilisation
+
+## Comment l'invoquer
+
+Dites ce que vous voulez dans la langue dans laquelle vous écrirez le prompt :
+
+- "check my prompt", "clarify this prompt", "turn this into an agent task" ;
+- «уточни», «уточни задачу», «подумай как», «проверь мой промпт», «уточни промпт» ;
+- ou tapez `/prompt-clarifier` et collez le brouillon.
+
+Ne l'invoquez pas lorsque le prompt est déjà complet et que vous voulez simplement que la tâche soit faite, ni lorsque vous avez besoin d'une réponse plutôt que d'un prompt.
+
+## Ce qui se passe
+
+1. **Vérification.** Le brouillon est vérifié sur 4 critères : non-ambiguïté, complétude, données d'entrée, résultat attendu. Ce qui est déjà énoncé ou déductible des fichiers n'est pas demandé.
+2. **Questions.** Seules les véritables lacunes deviennent des questions. Une carte `clarify` porte 1 à 5 questions, jusqu'à 10 par exécution. Chaque question affiche le groupe, la phrase de la question, "Why I ask" (pourquoi je demande) et "If otherwise" (dans le cas contraire), ainsi que jusqu'à 4 options, la recommandée en premier. "Other" (autre) est intégré — saisissez-y votre propre réponse.
+3. **Votre réponse, ou la valeur par défaut.** Une question ignorée prend l'option recommandée et est inscrite dans la liste "Taken by default" (prises par défaut). Une carte fermée (`cancelled`) arrête l'exécution. Une carte expirée conserve les réponses que vous avez verrouillées et applique la valeur par défaut au reste.
+4. **Assemblage.** Vous obtenez le prompt affiné, la liste "Assumptions" (hypothèses), la liste "Values" (valeurs) et "Taken by default".
+5. **Confirmation.** Une carte demande "Run it?" (lancer ?) avec "Yes, run it" en premier. Seul un "Yes, run it" explicite lance la tâche — la confirmation n'est jamais prise par défaut.
+6. **Résultat.** La tâche s'exécute et le résultat est enregistré sous `artifacts/<YYYY-MM-DD>-<topic>/`, puis passe par une passe d'acceptation indépendante (jusqu'à 3 tours de reprise).
+
+## Ce que vous obtenez
+
+- le journal des questions et des réponses (question, "if otherwise", option recommandée, réponse, statut) ;
+- le prompt assemblé avec ses hypothèses explicites ;
+- la liste des valeurs avec une source pour chaque nombre ;
+- les valeurs par défaut retenues pour les questions sans réponse ;
+- le résultat de la tâche avec "What was verified and what was not" (ce qui a été vérifié et ce qui ne l'a pas été).
+
+## Langue
+
+La skill répond dans la langue de votre prompt. Si vous nommez une langue explicitement ("answer in German"), elle bascule dans cette langue. Les enregistrements internes (journal, libellés de sections fixes) restent en anglais.
+
+## Limites
+
+- jusqu'à 10 questions par exécution, jusqu'à 5 par carte `clarify`, jusqu'à 4 options explicites par question ;
+- jusqu'à 3 tours d'acceptation, puis un humain décide ;
+- la confirmation n'est jamais prise par défaut.
+
+## Quand les questions sont ignorées
+
+Si les 4 critères sont déjà couverts, il n'y a pas de questions — la skill demande la confirmation tout de suite, puis exécute la tâche.

@@ -1,0 +1,59 @@
+{
+  "type": "object",
+  "description": "Output schema for the analysis agent of prompt-clarifier (stages 1 and 3). Pass it as output_schema in the delegation so every question arrives as a record with separate fields and the recommended options are checked as one set. The agent does not assemble the prompt yet - stage 4 continues the same agent with the person's answers verbatim.",
+  "properties": {
+    "stated": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "What the draft prompt already says, quoted exactly. Rule 2, bucket 1."
+    },
+    "derivable": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "What follows from context, files or the conversation without asking the person. Rule 2, bucket 2."
+    },
+    "gaps_summary": {
+      "type": "string",
+      "description": "One paragraph: which criteria fail and why; bucket 3 only. After it, list the gaps left out of this card in the order they would fill card 2, one per line prefixed \"card 2:\" - the orchestrator builds the second card from that list (rule 32) instead of improvising questions."
+    },
+    "criteria": {
+      "type": "array",
+      "description": "Exactly 4 rows: ambiguity, completeness, input data, expected result. 'ok' without evidence is forbidden (rule 1).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion": { "type": "string" },
+          "status": { "type": "string" },
+          "evidence": { "type": "string", "description": "Quote from the draft or a checked fact with a path" }
+        },
+        "required": ["criterion", "status", "evidence"]
+      }
+    },
+    "usable": {
+      "type": "boolean",
+      "description": "true only when all 4 criteria are covered (stage 2)"
+    },
+    "questions": {
+      "type": "array",
+      "description": "Structured records, never pre-merged text (rule 26). 1-4 explicit choices with the recommended one first, or open: true when no enumerable options exist.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "group": { "type": "string", "description": "One of: What we do, What we rely on, What we get, How we present" },
+          "question": { "type": "string", "description": "Full sentence with a verb, in the person's language, no Markdown" },
+          "why": { "type": "string", "description": "Why the fact cannot be looked up by the agent (rule 2/3.4)" },
+          "if_otherwise": { "type": "string", "description": "What changes in the result if the answer differs (rule 7)" },
+          "impact": { "type": "string" },
+          "choices": { "type": "array", "items": { "type": "string" }, "description": "Max 4; the recommended one is first and says so. Each option is a finished requirement - a timed-out option is pasted into the prompt verbatim, so no ellipsis or dangling phrase (rule 6)" },
+          "open": { "type": "boolean", "description": "true only when choices cannot be enumerated; then choices is omitted" }
+        },
+        "required": ["group", "question", "why", "if_otherwise"]
+      }
+    },
+    "recommended_set_check": {
+      "type": "string",
+      "description": "Rule 22: take the recommended options alone, assemble them and look for a contradiction (counts, dates, formats, volumes, roles). Name the contradiction or state that there is none."
+    }
+  },
+  "required": ["criteria", "usable", "questions", "recommended_set_check"]
+}
