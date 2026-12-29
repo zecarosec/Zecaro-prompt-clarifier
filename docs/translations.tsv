@@ -10,8 +10,8 @@
 # After editing an English source: update the translations in every language and run
 #   bash docs/docs-sync.sh --stamp [DOCUMENT ...]
 # Check: bash docs/docs-sync.sh - exit code 1 when there are issues.
-README.md	ea13cb7eb4be322fbcef98c0ac4fad5fd6e91b0241f4275ff274d8b0c74b4760	H:1222222|F:6	docs/ru/README.md	docs/de/README.md	docs/fr/README.md	docs/es/README.md	docs/it/README.md
-docs/INSTALL.md	e1cfa596622c6dd44e9e1c3d152f6ae120302873ff659e8bdfafb13295d0308c	H:1222222222222|F:18	docs/ru/INSTALL.md	docs/de/INSTALL.md	docs/fr/INSTALL.md	docs/es/INSTALL.md	docs/it/INSTALL.md
-docs/USAGE.md	3c46f61ce1c48e42be1f20c736cc9b955197f0fe63e6462e32f83dae2cf13fff	H:1222222|F:0	docs/ru/USAGE.md	docs/de/USAGE.md	docs/fr/USAGE.md	docs/es/USAGE.md	docs/it/USAGE.md
-docs/HOW-IT-WORKS.md	4c1a3cd5fa89151e15b39cfa5cb8dfad57d3b1648620bf11d35eaddbe10587da	H:1222222|F:0	docs/ru/HOW-IT-WORKS.md	docs/de/HOW-IT-WORKS.md	docs/fr/HOW-IT-WORKS.md	docs/es/HOW-IT-WORKS.md	docs/it/HOW-IT-WORKS.md
-docs/AGENT-INSTALL.md	b2cb63a36dbc079176461c0a57272be6fa511adbed4e05e28ff07485f3ca1b19	H:122|F:4	docs/ru/AGENT-INSTALL.md	docs/de/AGENT-INSTALL.md	docs/fr/AGENT-INSTALL.md	docs/es/AGENT-INSTALL.md	docs/it/AGENT-INSTALL.md
+README.md	f9627ef0c442d61334d8dccac7317466f03230951281356184d78618dbeb169f	H:1222222|F:6	docs/ru/README.md	docs/de/README.md	docs/fr/README.md	docs/es/README.md	docs/it/README.md
+docs/INSTALL.md	aca3cfee2d11a3c02371f1a3c4a76712ef70f836f8e9eb730ecf4ab8ad59473e	H:1222222222222|F:18	docs/ru/INSTALL.md	docs/de/INSTALL.md	docs/fr/INSTALL.md	docs/es/INSTALL.md	docs/it/INSTALL.md
+docs/USAGE.md	4da58fa9538d64832f550694a0f2b17e794b6e962fc9188d0116be245fd4e2db	H:1222222|F:0	docs/ru/USAGE.md	docs/de/USAGE.md	docs/fr/USAGE.md	docs/es/USAGE.md	docs/it/USAGE.md
+docs/HOW-IT-WORKS.md	eb0989f42c918e24bd566f0a34418a0cd8543bd1d2f0ebdb5ff903d01b356ee5	H:1222222|F:0	docs/ru/HOW-IT-WORKS.md	docs/de/HOW-IT-WORKS.md	docs/fr/HOW-IT-WORKS.md	docs/es/HOW-IT-WORKS.md	docs/it/HOW-IT-WORKS.md
+docs/AGENT-INSTALL.md	9f1297d4a80d0413c746f5b9ad6d9d236129633ea424914398d77be7b985c38b	H:122|F:4	docs/ru/AGENT-INSTALL.md	docs/de/AGENT-INSTALL.md	docs/fr/AGENT-INSTALL.md	docs/es/AGENT-INSTALL.md	docs/it/AGENT-INSTALL.md

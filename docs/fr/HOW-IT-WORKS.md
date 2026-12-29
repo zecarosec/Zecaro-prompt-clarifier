@@ -6,7 +6,7 @@
 |---|---|---|
 | 1 | Vérification | une carte sur 4 critères : non-ambiguïté, complétude, données d'entrée, résultat attendu |
 | 2 | Utilisable / non utilisable | "usable, no questions" ou une liste de lacunes |
-| 3 | Questions | carte(s) `clarify` : 1 à 5 questions par appel, champs structurés affichés sur des lignes séparées |
+| 3 | Questions | carte(s) de l'outil de question : jusqu'au plafond du harness par appel (Hermes 5, Claude Code/ZCode 4, Codex 3), champs structurés affichés sur des lignes séparées |
 | 4 | Assemblage | `package.md` dans le dossier de l'exécution : le prompt affiné et le bloc "Assumptions" |
 | 4a | Values (valeurs) | chaque valeur technique et de contenu avec sa source |
 | 4b | Values check (contrôle des valeurs) | verdict par valeur : sourcée, par défaut, contredit sa source, sans source |
@@ -16,7 +16,7 @@
 
 ## Agents séparés
 
-- **Analyse** (étapes 1, 3, 4) : réalisée par un agent séparé au contexte propre ; l'orchestrateur se contente d'afficher ses questions et de relayer les réponses mot pour mot.
+- **Analyse** (étapes 1, 3, 4) : réalisée par un agent séparé au contexte propre ; l'orchestrateur se contente d'afficher ses questions et de relayer les réponses mot pour mot. L'agent d'analyse est poursuivi avec les réponses là où le harness peut poursuivre un agent (Hermes `delegate_task` continue, Codex `send_input`, DeepSeek Harness `send_message`, OpenCode `subagent` avec sessionID) ; dans Claude Code, ZCode, Cursor et Copilot CLI un nouvel agent d'assemblage reçoit le brief complet et la substitution est indiquée.
 - **Revérification** (étape 5) : confiée à un autre agent séparé, jamais à l'assembleur.
 - **Acceptation** : un troisième agent qui ne reçoit que l'entrée, le résultat et les règles d'acceptation.
 - Si un agent séparé n'est pas disponible, la skill fait le travail elle-même et l'indique dans la sortie ("analysis not delegated", "re-check not delegated").
@@ -30,6 +30,7 @@
 | `references/stages.md` | la carte des étapes : entrées, sorties, exécutants, acceptation, règles en cas d'échec |
 | `references/acceptance.md` | les règles d'acceptation pour l'accepteur indépendant |
 | `references/samples.md` | techniques empruntées à des projets ouverts et pourquoi elles fonctionnent |
+| `references/harnesses.md` | les ports de chaque harness : outils de question, délégation, correspondance des résultats, plafonds, dossiers d'installation |
 | `references/zecaro-project.md` | un exemple de dossier de domaine pour une famille de projets |
 | `templates/analysis-questions.schema.json` | le schéma de sortie de l'agent d'analyse |
 | `scripts/calendar.py` | l'utilitaire de blocs de date et de calendrier |
@@ -40,7 +41,7 @@ Chaque exécution ajoute une entrée à `runs/journal.md` dans un format fixe (v
 
 ## Budget
 
-Une exécution coûte environ 0,0065 $ au pic, aux tarifs DeepSeek du 2026-11-25 ; avec le mode réflexion, comptez x2–3. La limite par exécution est de 0,10 $ (estimation ; maximum mesuré 0,10 $, moyenne 0,051 $ sur 16 exécutions). Les clés se trouvent dans `DEEPSEEK_API_KEY` (via `hermes auth`) et ne sont jamais affichées.
+Une exécution coûte environ 0,0065 $ au pic, aux tarifs DeepSeek du 2026-11-25 ; avec le mode réflexion, comptez x2–3. La limite par exécution est de 0,10 $ (estimation ; maximum mesuré 0,10 $, moyenne 0,051 $ sur 16 exécutions). Les clés sont gérées par le harness, pas par la skill (Hermes `hermes auth` ; Claude Code connexion ou `ANTHROPIC_API_KEY` ; Codex connexion ou `OPENAI_API_KEY` ; DeepSeek Harness et ZCode connexion propre) et ne sont jamais affichées. Le coût n'est indiqué que si le harness le rapporte ; sinon il est marqué comme estimation.
 
 ## Règles et honnêteté
 

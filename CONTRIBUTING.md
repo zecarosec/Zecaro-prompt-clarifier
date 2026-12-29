@@ -7,7 +7,7 @@ Issues and pull requests are welcome.
 Please include:
 
 - OS and shell (PowerShell 5 / 7, bash);
-- Hermes Agent or Claude Code version;
+- the harness and its version (Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, ...);
 - the skill version from the `version` field of `prompt-clarifier/SKILL.md`;
 - the exact command and its output.
 

@@ -6,7 +6,7 @@ Esta página está escrita para un agente de IA al que la persona pidió instala
 
 La persona dice algo como:
 
-> Instala la skill prompt-clarifier desde <repository or folder path> para Hermes Agent (o Claude Code). Usa la carpeta de datos <path>.
+> Instala la skill prompt-clarifier desde <repository or folder path> para <harness: Hermes Agent / Claude Code / Codex CLI / DeepSeek Harness / ZCode / OpenCode / ...>. Usa la carpeta de datos <path>.
 
 Si la persona no indicó la carpeta de datos, pídesela o elige `<home>/prompt-clarifier-data` y dilo.
 
@@ -26,8 +26,8 @@ PowerShell:
 .\install\install.ps1 -Data "C:\path\to\prompt-clarifier-data"
 ```
 
-Añade `--claude` / `-Claude` para instalar en Claude Code; añade `--to <dir>` / `-To <dir>` para una raíz de skills personalizada.
+Añade la opción de destino del harness: `--claude` / `-Claude` (Claude Code), `--agents` / `-Agents` (la raíz universal `~/.agents/skills` que leen Codex CLI, DeepSeek Harness, ZCode, OpenCode, Gemini CLI, Copilot CLI, Antigravity y Kilo Code), `--codex` / `-Codex`, `--dsh` / `-Dsh`, `--zcode` / `-Zcode`, `--opencode` / `-Opencode`, `--cursor` / `-Cursor`, `--copilot` / `-Copilot`, `--gemini` / `-Gemini`, `--antigravity` / `-Antigravity`; `--hermes` / `-Hermes` es el valor por defecto. Añade `--to <dir>` / `-To <dir>` para una raíz de skills personalizada.
 
-4. Si no puedes ejecutar el instalador, copia `prompt-clarifier/` en `<HERMES_HOME>/skills/productivity/` (o `~/.claude/skills/`) y sustituye `[data folder]` en el `SKILL.md` instalado por la ruta de la carpeta de datos.
-5. Verifica: ejecuta `hermes skills list --source local` (debe estar presente la línea `prompt-clarifier | productivity | local | enabled`) o comprueba que al `SKILL.md` instalado no le queda ningún `[data folder]`.
-6. Informa: dónde se instaló la skill, qué carpeta de datos se configuró, la salida de la verificación y que hace falta un chat nuevo para que la skill aparezca.
+4. Si no puedes ejecutar el instalador, copia `prompt-clarifier/` en la raíz de skills del harness (`<HERMES_HOME>/skills/productivity/`, `~/.claude/skills/`, `~/.agents/skills/` o la carpeta de la tabla de destinos en [prompt-clarifier/references/harnesses.md](../../prompt-clarifier/references/harnesses.md)) y sustituye `[data folder]` en el `SKILL.md` instalado por la ruta de la carpeta de datos.
+5. Verifica: para Hermes ejecuta `hermes skills list --source local` (debe estar presente la línea `prompt-clarifier | productivity | local | enabled`); para cualquier harness comprueba que al `SKILL.md` instalado no le queda ningún `[data folder]` y que la skill aparece en el harness (Claude Code `/prompt-clarifier`; Codex `/skills`; ZCode y OpenCode menú `/`).
+6. Informa: dónde se instaló la skill, qué carpeta de datos se configuró, la salida de la verificación y que hace falta un chat o una sesión nuevos para que la skill aparezca.

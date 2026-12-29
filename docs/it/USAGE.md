@@ -6,17 +6,19 @@ Di' cosa vuoi nella lingua in cui scriverai il prompt:
 
 - "check my prompt", "clarify this prompt", "turn this into an agent task";
 - «уточни», «уточни задачу», «подумай как», «проверь мой промпт», «уточни промпт»;
-- oppure digita `/prompt-clarifier` e incolla l'abbozzo.
+- oppure digita `/prompt-clarifier` (in Codex CLI e ZCode: `$prompt-clarifier`; Codex lo mostra anche in `/skills`) e incolla l'abbozzo.
+
+La skill funziona in Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, OpenCode, Cursor, Copilot CLI, Gemini CLI e Antigravity; i nomi degli strumenti e i limiti di ciascun harness sono in [prompt-clarifier/references/harnesses.md](../../prompt-clarifier/references/harnesses.md).
 
 Non richiamarla quando il prompt è già completo e vuoi solo che l'attività venga svolta, o quando hai bisogno di una risposta più che di un prompt.
 
 ## Cosa succede
 
 1. **Controllo.** L'abbozzo viene verificato rispetto a 4 criteri: assenza di ambiguità, completezza, dati di input, risultato atteso. Su ciò che è già dichiarato o deducibile dai file non si fanno domande.
-2. **Domande.** Solo le lacune reali diventano domande. Una scheda `clarify` contiene 1–5 domande, fino a 10 per esecuzione. Ogni domanda mostra il gruppo, la frase della domanda, "Why I ask" e "If otherwise", e fino a 4 opzioni con quella consigliata per prima. "Other" è integrato — digita lì la tua risposta.
-3. **La tua risposta, o il valore predefinito.** Una domanda saltata prende l'opzione consigliata e viene scritta nell'elenco "Taken by default". Una scheda chiusa (`cancelled`) interrompe l'esecuzione. Una scheda scaduta per timeout conserva le risposte che hai bloccato e imposta per default le altre.
+2. **Domande.** Solo le lacune reali diventano domande. Una scheda dello strumento di domande contiene 1–5 domande (limiti per harness: Hermes 5, Claude Code e ZCode 4, Codex 3), fino a 10 per esecuzione. Ogni domanda mostra il gruppo o l'intestazione, la frase della domanda, "Why I ask" e "If otherwise", e fino a 4 opzioni con quella consigliata per prima. "Other" è integrato — digita lì la tua risposta.
+3. **La tua risposta, o il valore predefinito.** Una domanda saltata prende l'opzione consigliata e viene scritta nell'elenco "Taken by default". Una scheda chiusa (`cancelled`) interrompe l'esecuzione. Una scheda scaduta per timeout conserva le risposte che hai bloccato e imposta per default le altre. Una scheda chiusa dall'harness stesso (Claude Code dopo circa 60 secondi, ZCode dopo 5 minuti) conta come saltata.
 4. **Composizione.** Ottieni il prompt rifinito, l'elenco "Assumptions", l'elenco "Values" e "Taken by default".
-5. **Conferma.** Una scheda chiede "Run it?" con "Yes, run it" per prima. Solo un esplicito "Yes, run it" avvia l'attività — la conferma non viene mai impostata per default.
+5. **Conferma.** Una scheda dello strumento di domande chiede "Run it?" con "Yes, run it" per prima. Solo un esplicito "Yes, run it" avvia l'attività — la conferma non viene mai impostata per default.
 6. **Risultato.** L'attività viene eseguita e il risultato viene salvato in `artifacts/<YYYY-MM-DD>-<topic>/`, poi passa a una verifica di accettazione indipendente (fino a 3 cicli di rilavorazione).
 
 ## Cosa ottieni
@@ -33,7 +35,7 @@ La skill risponde nella lingua del tuo prompt. Se nomini esplicitamente una ling
 
 ## Limiti
 
-- fino a 10 domande per esecuzione, fino a 5 per scheda `clarify`, fino a 4 opzioni esplicite per domanda;
+- fino a 10 domande per esecuzione; limiti per chiamata: Hermes 5, Claude Code e ZCode 4, Codex 3 (lì le opzioni sono obbligatorie, 2–3); fino a 4 opzioni esplicite per domanda;
 - fino a 3 cicli di accettazione, poi decide una persona;
 - la conferma non viene mai impostata per default.
 

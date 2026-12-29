@@ -11,16 +11,29 @@ usage() {
   cat <<'EOF'
 Usage: bash install/install.sh [options]
 
-  --to <dir>     install into this skills root
-                 (default: <HERMES_HOME>/skills/productivity)
+  --to <dir>     install into this skills root (overrides the harness target)
   --data <dir>   data folder (sources/, artifacts/, runs/); replaces [data folder] in SKILL.md
-  --claude       install into ~/.claude/skills (Claude Code, all projects)
-  --hermes       install into <HERMES_HOME>/skills/productivity (default)
+
+Harness targets (one of; default --hermes):
+  --hermes       <HERMES_HOME>/skills/productivity   Hermes Agent
+  --claude       ~/.claude/skills                    Claude Code
+  --agents       ~/.agents/skills                    universal root: Codex CLI, DeepSeek
+                                                     Harness, ZCode, OpenCode, Gemini CLI,
+                                                     Copilot CLI, Antigravity, Kilo Code
+  --codex        ~/.agents/skills                    Codex CLI (same root as --agents)
+  --dsh          ~/.dsh/skills                       DeepSeek Harness
+  --zcode        ~/.zcode/skills                     ZCode
+  --opencode     ~/.config/opencode/skills           OpenCode
+  --cursor       ~/.cursor/skills                    Cursor
+  --copilot      ~/.copilot/skills                   GitHub Copilot CLI
+  --gemini       ~/.gemini/skills                    Gemini CLI
+  --antigravity  ~/.gemini/config/skills             Antigravity
   -h, --help     show this help
 
 Examples:
   bash install/install.sh --data "$HOME/prompt-clarifier-data"
   bash install/install.sh --claude --data "$HOME/prompt-clarifier-data"
+  bash install/install.sh --agents --data "$HOME/prompt-clarifier-data"
   bash install/install.sh --to "/custom/skills/productivity" --data "/data/prompt-clarifier"
 EOF
 }
@@ -29,8 +42,17 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --to) TARGET_ROOT="${2:?--to needs a path}"; CUSTOM_TO=1; shift 2 ;;
     --data) DATA="${2:?--data needs a path}"; shift 2 ;;
-    --claude) MODE="claude"; shift ;;
     --hermes) MODE="hermes"; shift ;;
+    --claude) MODE="claude"; shift ;;
+    --agents) MODE="agents"; shift ;;
+    --codex) MODE="codex"; shift ;;
+    --dsh) MODE="dsh"; shift ;;
+    --zcode) MODE="zcode"; shift ;;
+    --opencode) MODE="opencode"; shift ;;
+    --cursor) MODE="cursor"; shift ;;
+    --copilot) MODE="copilot"; shift ;;
+    --gemini) MODE="gemini"; shift ;;
+    --antigravity) MODE="antigravity"; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown option: $1" >&2; usage; exit 2 ;;
   esac
@@ -42,28 +64,37 @@ if [ ! -f "$SRC_DIR/SKILL.md" ]; then
 fi
 
 if [ -z "$TARGET_ROOT" ]; then
-  if [ "$MODE" = "claude" ]; then
-    TARGET_ROOT="$HOME/.claude/skills"
-  else
-    if [ -n "${HERMES_HOME:-}" ]; then
-      HERMES="$HERMES_HOME"
-    elif [ -n "${LOCALAPPDATA:-}" ] && [ -d "$LOCALAPPDATA/hermes" ]; then
-      HERMES="$LOCALAPPDATA/hermes"
-    else
-      HERMES="$HOME/.hermes"
-    fi
-    TARGET_ROOT="$HERMES/skills/productivity"
-  fi
+  case "$MODE" in
+    hermes)
+      if [ -n "${HERMES_HOME:-}" ]; then
+        HERMES="$HERMES_HOME"
+      elif [ -n "${LOCALAPPDATA:-}" ] && [ -d "$LOCALAPPDATA/hermes" ]; then
+        HERMES="$LOCALAPPDATA/hermes"
+      else
+        HERMES="$HOME/.hermes"
+      fi
+      TARGET_ROOT="$HERMES/skills/productivity"
+      ;;
+    claude) TARGET_ROOT="$HOME/.claude/skills" ;;
+    agents|codex) TARGET_ROOT="$HOME/.agents/skills" ;;
+    dsh) TARGET_ROOT="${DSH_HOME:-$HOME/.dsh}/skills" ;;
+    zcode) TARGET_ROOT="$HOME/.zcode/skills" ;;
+    opencode) TARGET_ROOT="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills" ;;
+    cursor) TARGET_ROOT="$HOME/.cursor/skills" ;;
+    copilot) TARGET_ROOT="$HOME/.copilot/skills" ;;
+    gemini) TARGET_ROOT="$HOME/.gemini/skills" ;;
+    antigravity) TARGET_ROOT="$HOME/.gemini/config/skills" ;;
+  esac
 fi
 
-# Backups stay outside the skills tree: Hermes scans skills/ recursively and would list
-# a backup copy as one more skill.
+# Backups stay outside the skills tree: Hermes and the other harnesses scan skills/ and would
+# list a backup copy as one more skill.
 if [ -n "${CUSTOM_TO:-}" ]; then
   BACKUP_DIR="$(dirname "$TARGET_ROOT")/.skill-backups"
-elif [ "$MODE" = "claude" ]; then
-  BACKUP_DIR="$HOME/.claude/skill-backups"
-else
+elif [ "$MODE" = "hermes" ]; then
   BACKUP_DIR="$HERMES/skill-backups"
+else
+  BACKUP_DIR="$(dirname "$TARGET_ROOT")/skill-backups"
 fi
 
 DEST="$TARGET_ROOT/prompt-clarifier"
@@ -127,11 +158,21 @@ if grep -q '\[data folder\]' "$DEST/SKILL.md"; then
 fi
 
 echo "Installed: $DEST"
-if command -v hermes >/dev/null 2>&1; then
+if [ "$MODE" = "hermes" ] && command -v hermes >/dev/null 2>&1; then
   echo
   echo "Checking the skills list (new process):"
   hermes skills list --source local 2>/dev/null | grep -i "prompt-clarifier" \
     || echo "  (not listed yet - restart the shell/app and check again)"
 fi
 echo
-echo "Restart Hermes Desktop (close and reopen) or run /exit then hermes, so the skill shows up in new chats."
+case "$MODE" in
+  hermes)
+    echo "Restart Hermes Desktop (close and reopen) or run /exit then hermes, so the skill shows up in new chats." ;;
+  claude)
+    echo "Start a new Claude Code session: the skill shows up as /prompt-clarifier." ;;
+  agents|codex)
+    echo "One install covers Codex CLI, DeepSeek Harness, ZCode, OpenCode, Gemini CLI, Copilot CLI, Antigravity and Kilo Code (root: $TARGET_ROOT)."
+    echo "Start a new session in your harness: Codex lists it under /skills and invokes it as \$prompt-clarifier." ;;
+  *)
+    echo "Start a new session in your harness: the skill is read from $DEST." ;;
+esac

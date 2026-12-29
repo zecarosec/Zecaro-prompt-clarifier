@@ -1,6 +1,6 @@
 {
   "type": "object",
-  "description": "Output schema for the analysis agent of prompt-clarifier (stages 1 and 3). Pass it as output_schema in the delegation so every question arrives as a record with separate fields and the recommended options are checked as one set. The agent does not assemble the prompt yet - stage 4 continues the same agent with the person's answers verbatim.",
+  "description": "Output schema for the analysis agent of prompt-clarifier (stages 1 and 3). Pass it with the delegation: in Hermes as the output_schema parameter (enforced); in every other harness paste the schema into the brief, require one JSON object in the reply and check the fields in the orchestrator (references/harnesses.md). Every question arrives as a record with separate fields and the recommended options are checked as one set. The agent does not assemble the prompt yet - stage 4 continues the same agent with the person's answers verbatim (or starts a fresh assembly agent where the harness cannot continue one, as SKILL.md allows).",
   "properties": {
     "stated": {
       "type": "array",
@@ -39,15 +39,17 @@
       "items": {
         "type": "object",
         "properties": {
+          "id": { "type": "string", "description": "Short snake_case identifier of the question inside the card (Codex and DeepSeek Harness require it; the orchestrator uses it as the option prefix)" },
+          "header": { "type": "string", "description": "Short card header, at most 12 characters (Claude Code, Codex, ZCode, OpenCode, DeepSeek Harness) - a shortened group name when the group is longer (e.g. What we rely on -> Rely on); the full group stays in group" },
           "group": { "type": "string", "description": "One of: What we do, What we rely on, What we get, How we present" },
           "question": { "type": "string", "description": "Full sentence with a verb, in the person's language, no Markdown" },
           "why": { "type": "string", "description": "Why the fact cannot be looked up by the agent (rule 2/3.4)" },
           "if_otherwise": { "type": "string", "description": "What changes in the result if the answer differs (rule 7)" },
           "impact": { "type": "string" },
-          "choices": { "type": "array", "items": { "type": "string" }, "description": "Max 4; the recommended one is first and says so. Each option is a finished requirement - a timed-out option is pasted into the prompt verbatim, so no ellipsis or dangling phrase (rule 6)" },
+          "choices": { "type": "array", "items": { "type": "string" }, "description": "Max 4 (Codex: 2-3, options are required there); the recommended one is first and ends with (Recommended) where the harness expects the marker in the label (Claude Code, Codex, ZCode, DeepSeek Harness, OpenCode; Hermes prints it itself). Each option is a finished requirement - a timed-out option is pasted into the prompt verbatim, so no ellipsis or dangling phrase (rule 6)" },
           "open": { "type": "boolean", "description": "true only when choices cannot be enumerated; then choices is omitted" }
         },
-        "required": ["group", "question", "why", "if_otherwise"]
+        "required": ["id", "header", "group", "question", "why", "if_otherwise"]
       }
     },
     "recommended_set_check": {

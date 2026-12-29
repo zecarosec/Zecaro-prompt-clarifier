@@ -6,17 +6,19 @@ Sagen Sie in der Sprache, in der Sie den Prompt schreiben werden, was Sie wollen
 
 - "check my prompt", "clarify this prompt", "turn this into an agent task";
 - «уточни», «уточни задачу», «подумай как», «проверь мой промпт», «уточни промпт»;
-- oder geben Sie `/prompt-clarifier` ein und fügen den Entwurf ein.
+- oder geben Sie `/prompt-clarifier` ein (in Codex CLI und ZCode `$prompt-clarifier`; Codex führt es auch unter `/skills` auf) und fügen den Entwurf ein.
+
+Der Skill läuft in Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, OpenCode, Cursor, Copilot CLI, Gemini CLI und Antigravity; die Tool-Namen und Grenzen jedes Harness stehen in [prompt-clarifier/references/harnesses.md](../../prompt-clarifier/references/harnesses.md).
 
 Rufen Sie es nicht auf, wenn der Prompt bereits vollständig ist und Sie nur die Aufgabe erledigt haben wollen, oder wenn Sie eine Antwort statt eines Prompts brauchen.
 
 ## Was passiert
 
 1. **Prüfung.** Der Entwurf wird anhand von 4 Kriterien geprüft: Eindeutigkeit, Vollständigkeit, Eingabedaten, erwartetes Ergebnis. Was bereits genannt oder aus Dateien ableitbar ist, wird nicht erfragt.
-2. **Fragen.** Nur echte Lücken werden zu Fragen. Eine `clarify`-Karte trägt 1–5 Fragen, bis zu 10 pro Durchlauf. Jede Frage zeigt die Gruppe, den Fragesatz, "Why I ask" und "If otherwise" sowie bis zu 4 Optionen mit der empfohlenen zuerst. "Other" ist eingebaut — tragen Sie dort Ihre eigene Antwort ein.
-3. **Ihre Antwort oder der Standardwert.** Eine übersprungene Frage übernimmt die empfohlene Option und wird in die Liste "Taken by default" geschrieben. Eine geleerte Karte (`cancelled`) bricht den Durchlauf ab. Eine abgelaufene Karte behält die gesperrten Antworten und setzt den Rest auf Standard.
+2. **Fragen.** Nur echte Lücken werden zu Fragen. Eine Ask-Tool-Karte trägt 1–5 Fragen (Grenzen je Harness: Hermes 5, Claude Code und ZCode 4, Codex 3), bis zu 10 pro Durchlauf. Jede Frage zeigt die Gruppe oder den Header, den Fragesatz, "Why I ask" und "If otherwise" sowie bis zu 4 Optionen mit der empfohlenen zuerst. "Other" ist eingebaut — tragen Sie dort Ihre eigene Antwort ein.
+3. **Ihre Antwort oder der Standardwert.** Eine übersprungene Frage übernimmt die empfohlene Option und wird in die Liste "Taken by default" geschrieben. Eine geleerte Karte (`cancelled`) bricht den Durchlauf ab. Eine abgelaufene Karte behält die gesperrten Antworten und setzt den Rest auf Standard. Eine Karte, die das Harness selbst schließt (Claude Code nach etwa 60 Sekunden, ZCode nach 5 Minuten), gilt als übersprungen.
 4. **Zusammenstellung.** Sie erhalten den verfeinerten Prompt, die Liste "Assumptions", die Liste "Values" und "Taken by default".
-5. **Bestätigung.** Eine Karte fragt "Run it?" mit "Yes, run it" an erster Stelle. Nur ein ausdrückliches "Yes, run it" startet die Aufgabe — die Bestätigung wird nie auf einen Standardwert gesetzt.
+5. **Bestätigung.** Eine Ask-Tool-Karte fragt "Run it?" mit "Yes, run it" an erster Stelle. Nur ein ausdrückliches "Yes, run it" startet die Aufgabe — die Bestätigung wird nie auf einen Standardwert gesetzt.
 6. **Ergebnis.** Die Aufgabe läuft und das Ergebnis wird unter `artifacts/<YYYY-MM-DD>-<topic>/` gespeichert, danach geht es in eine unabhängige Abnahme (bis zu 3 Nacharbeitsrunden).
 
 ## Was Sie bekommen
@@ -33,7 +35,7 @@ Der Skill antwortet in der Sprache Ihres Prompts. Wenn Sie eine Sprache ausdrüc
 
 ## Grenzen
 
-- bis zu 10 Fragen pro Durchlauf, bis zu 5 pro `clarify`-Karte, bis zu 4 explizite Optionen pro Frage;
+- bis zu 10 Fragen pro Durchlauf; Grenzen pro Aufruf: Hermes 5, Claude Code und ZCode 4, Codex 3 (dort sind Optionen Pflicht, 2–3); bis zu 4 explizite Optionen pro Frage;
 - bis zu 3 Abnahmerunden, danach entscheidet ein Mensch;
 - die Bestätigung wird nie auf einen Standardwert gesetzt.
 

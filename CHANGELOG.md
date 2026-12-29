@@ -4,6 +4,49 @@ All notable changes to prompt-clarifier are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.9.0] — 2026-12-29
+
+### Added
+
+- Harness ports: the skill now runs in other Agent Skills harnesses next to Hermes Agent and
+  Claude Code — Codex CLI, DeepSeek Harness (dsh), ZCode (Z.ai), OpenCode, Cursor, GitHub Copilot CLI,
+  Gemini CLI, Antigravity, Cline/Kilo Code/Roo Code. New reference `references/harnesses.md`:
+  ask tools, field names, per-call caps, result mapping (answered / skipped / cancelled / timed_out /
+  undelivered), delegation and continuation per harness, schema enforcement, timeouts and install folders.
+- `SKILL.md`: new section `Harness ports` (port table and fallbacks); the ask-tool section covers all
+  harnesses instead of `clarify` only.
+- `templates/analysis-questions.schema.json`: `id` and `header` fields on every question record
+  (required by Codex, DeepSeek Harness, Claude Code, ZCode, OpenCode).
+- Installer targets: `--agents` (universal `~/.agents/skills`), `--codex`, `--dsh`, `--zcode`,
+  `--opencode`, `--cursor`, `--copilot`, `--gemini`, `--antigravity`; PowerShell switches
+  `-Agents`, `-Codex`, `-Dsh`, `-Zcode`, `-Opencode`, `-Cursor`, `-Copilot`, `-Gemini`, `-Antigravity`,
+  `-Hermes`.
+
+### Changed
+
+- `description` carries the trigger phrases (English and Russian) so harnesses that ignore
+  `when_to_use` (Codex, DeepSeek Harness, ZCode, OpenCode, Copilot CLI) still match the skill;
+  `when_to_use` shortened to stay inside the Claude Code listing limit (`description` + `when_to_use`
+  1,536 characters).
+- Recommendation marker `(Recommended)`: Hermes prints it on the first choice itself; Claude Code,
+  Codex, ZCode, DeepSeek Harness and OpenCode expect it inside the first option label (rule 53).
+- Per-call question caps: Hermes 5, Claude Code and ZCode 4, Codex 3 (options required, 2–3);
+  DeepSeek Harness and OpenCode set no documented cap. The run limit stays 10 questions in two calls.
+- Result handling: Claude Code ~60 s timeout, ZCode 5-minute auto-close with empty answers, Codex
+  non-blocking outside Plan mode and DeepSeek Harness timed mode all map to skipped/timed_out;
+  none of them is ever consent for stage 7.
+- `output_schema` is Hermes-only; elsewhere the schema goes into the brief and the orchestrator
+  validates the JSON reply.
+- Skill-folder resolution: `${HERMES_SKILL_DIR}` / `${CLAUDE_SKILL_DIR}` where the harness substitutes
+  them, otherwise the folder holding `SKILL.md` and relative links from it.
+- Delegation: continuation per harness (Codex `send_input`, DeepSeek Harness `send_message`,
+  OpenCode `subagent` sessionID; Claude Code, ZCode, Cursor, Copilot CLI start a fresh assembly
+  agent and state the substitution).
+- Budget and keys: keys are managed by the harness; DeepSeek prices apply to DeepSeek runs, other
+  models report cost only when the harness reports it.
+- Docs (README, INSTALL, USAGE, HOW-IT-WORKS, AGENT-INSTALL) in six languages updated for the new
+  harnesses and installer flags.
+
 ## [0.8.1] — 2026-12-28
 
 ### Changed

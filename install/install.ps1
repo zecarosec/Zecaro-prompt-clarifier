@@ -1,11 +1,15 @@
 <#
 .SYNOPSIS
-  Install the prompt-clarifier skill for Hermes Agent or Claude Code.
+  Install the prompt-clarifier skill for Hermes Agent, Claude Code or another Agent Skills harness.
 
 .DESCRIPTION
   Copies prompt-clarifier/ into the skills folder, moves an earlier copy aside
   (prompt-clarifier.bak-<timestamp>), replaces [data folder] in the installed
   SKILL.md with the -Data path and creates the data folder layout.
+
+  Harness targets: -Hermes (default), -Claude, -Agents (universal ~/.agents/skills),
+  -Codex (same universal root), -Dsh, -Zcode, -Opencode, -Cursor, -Copilot, -Gemini,
+  -Antigravity, or an explicit -To <dir>.
 
 .EXAMPLE
   .\install\install.ps1 -Data "$HOME\prompt-clarifier-data"
@@ -14,12 +18,25 @@
   .\install\install.ps1 -Claude -Data "$HOME\prompt-clarifier-data"
 
 .EXAMPLE
+  .\install\install.ps1 -Agents -Data "$HOME\prompt-clarifier-data"
+
+.EXAMPLE
   .\install\install.ps1 -To "C:\custom\skills\productivity" -Data "C:\data\prompt-clarifier"
 #>
 param(
   [string]$To = "",
   [string]$Data = "",
-  [switch]$Claude
+  [switch]$Hermes,
+  [switch]$Claude,
+  [switch]$Agents,
+  [switch]$Codex,
+  [switch]$Dsh,
+  [switch]$Zcode,
+  [switch]$Opencode,
+  [switch]$Cursor,
+  [switch]$Copilot,
+  [switch]$Gemini,
+  [switch]$Antigravity
 )
 
 $ErrorActionPreference = "Stop"
@@ -29,27 +46,63 @@ if (-not (Test-Path (Join-Path $SrcDir "SKILL.md"))) {
   throw "SKILL.md not found at $SrcDir"
 }
 
+$Modes = @()
+if ($Claude) { $Modes += "claude" }
+if ($Agents) { $Modes += "agents" }
+if ($Codex) { $Modes += "codex" }
+if ($Dsh) { $Modes += "dsh" }
+if ($Zcode) { $Modes += "zcode" }
+if ($Opencode) { $Modes += "opencode" }
+if ($Cursor) { $Modes += "cursor" }
+if ($Copilot) { $Modes += "copilot" }
+if ($Gemini) { $Modes += "gemini" }
+if ($Antigravity) { $Modes += "antigravity" }
+if ($Hermes) { $Modes += "hermes" }
+if ($Modes.Count -gt 1) {
+  throw "Choose one harness target, not: $($Modes -join ', ')"
+}
+$Mode = if ($Modes.Count -eq 1) { $Modes[0] } else { "hermes" }
+
 $CustomTo = -not [string]::IsNullOrWhiteSpace($To)
+$HermesHome = ""
 if (-not $CustomTo) {
-  if ($Claude) {
-    $To = Join-Path $HOME ".claude\skills"
-  } else {
-    $HermesHome = $env:HERMES_HOME
-    if ([string]::IsNullOrWhiteSpace($HermesHome)) {
-      $HermesHome = Join-Path $env:LOCALAPPDATA "hermes"
+  switch ($Mode) {
+    "hermes" {
+      $HermesHome = $env:HERMES_HOME
+      if ([string]::IsNullOrWhiteSpace($HermesHome)) {
+        $HermesHome = Join-Path $env:LOCALAPPDATA "hermes"
+      }
+      $To = Join-Path $HermesHome "skills\productivity"
     }
-    $To = Join-Path $HermesHome "skills\productivity"
+    "claude" { $To = Join-Path $HOME ".claude\skills" }
+    "agents" { $To = Join-Path $HOME ".agents\skills" }
+    "codex" { $To = Join-Path $HOME ".agents\skills" }
+    "dsh" {
+      $DshHome = $env:DSH_HOME
+      if ([string]::IsNullOrWhiteSpace($DshHome)) { $DshHome = Join-Path $HOME ".dsh" }
+      $To = Join-Path $DshHome "skills"
+    }
+    "zcode" { $To = Join-Path $HOME ".zcode\skills" }
+    "opencode" {
+      $XdgConfig = $env:XDG_CONFIG_HOME
+      if ([string]::IsNullOrWhiteSpace($XdgConfig)) { $XdgConfig = Join-Path $HOME ".config" }
+      $To = Join-Path $XdgConfig "opencode\skills"
+    }
+    "cursor" { $To = Join-Path $HOME ".cursor\skills" }
+    "copilot" { $To = Join-Path $HOME ".copilot\skills" }
+    "gemini" { $To = Join-Path $HOME ".gemini\skills" }
+    "antigravity" { $To = Join-Path $HOME ".gemini\config\skills" }
   }
 }
 
-# Backups stay outside the skills tree: Hermes scans skills/ recursively and would list
-# a backup copy as one more skill.
+# Backups stay outside the skills tree: Hermes and the other harnesses scan skills/ and would
+# list a backup copy as one more skill.
 if ($CustomTo) {
   $BackupDir = Join-Path (Split-Path -Parent $To) ".skill-backups"
-} elseif ($Claude) {
-  $BackupDir = Join-Path $HOME ".claude\skill-backups"
-} else {
+} elseif ($Mode -eq "hermes") {
   $BackupDir = Join-Path $HermesHome "skill-backups"
+} else {
+  $BackupDir = Join-Path (Split-Path -Parent $To) "skill-backups"
 }
 
 $Dest = Join-Path $To "prompt-clarifier"
@@ -93,12 +146,21 @@ if ((Get-Content -Path $SkillFile -Raw -Encoding UTF8).Contains("[data folder]")
 
 Write-Host "Installed: $Dest"
 Write-Host ""
-$Hermes = Get-Command hermes -ErrorAction SilentlyContinue
-if ($Hermes) {
-  Write-Host "Checking the skills list (new process):"
-  $list = & hermes skills list --source local 2>$null
-  $line = $list | Select-String -Pattern "prompt-clarifier" -SimpleMatch
-  if ($line) { $line } else { Write-Host "  (not listed yet - restart the app and check again)" }
+if ($Mode -eq "hermes") {
+  $HermesCmd = Get-Command hermes -ErrorAction SilentlyContinue
+  if ($HermesCmd) {
+    Write-Host "Checking the skills list (new process):"
+    $list = & hermes skills list --source local 2>$null
+    $line = $list | Select-String -Pattern "prompt-clarifier" -SimpleMatch
+    if ($line) { $line } else { Write-Host "  (not listed yet - restart the app and check again)" }
+  }
+  Write-Host ""
+  Write-Host "Restart Hermes Desktop (close and reopen) or run /exit then hermes, so the skill shows up in new chats."
+} elseif ($Mode -eq "claude") {
+  Write-Host "Start a new Claude Code session: the skill shows up as /prompt-clarifier."
+} elseif ($Mode -eq "agents" -or $Mode -eq "codex") {
+  Write-Host "One install covers Codex CLI, DeepSeek Harness, ZCode, OpenCode, Gemini CLI, Copilot CLI, Antigravity and Kilo Code (root: $To)."
+  Write-Host "Start a new session in your harness: Codex lists it under /skills and invokes it as `$prompt-clarifier."
+} else {
+  Write-Host "Start a new session in your harness: the skill is read from $Dest."
 }
-Write-Host ""
-Write-Host "Restart Hermes Desktop (close and reopen) or run /exit then hermes, so the skill shows up in new chats."
