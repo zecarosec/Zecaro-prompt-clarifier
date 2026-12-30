@@ -10,8 +10,8 @@
 # After editing an English source: update the translations in every language and run
 #   bash docs/docs-sync.sh --stamp [DOCUMENT ...]
 # Check: bash docs/docs-sync.sh - exit code 1 when there are issues.
-README.md	155c1aeb823833491ed776c07c6ff32906e90c653129d539782a273c634e3177	H:1222222|F:6	docs/ru/README.md	docs/de/README.md	docs/fr/README.md	docs/es/README.md	docs/it/README.md
-docs/INSTALL.md	6d00c2a34a212e116a8f81e30807195082a2b97ca7db37296d33f0218f946f99	H:1222222222222|F:18	docs/ru/INSTALL.md	docs/de/INSTALL.md	docs/fr/INSTALL.md	docs/es/INSTALL.md	docs/it/INSTALL.md
-docs/USAGE.md	cff3be851ebad15735db98a1dbff9a787d2aafd25c229fc86b23367b12feae4c	H:1222222|F:0	docs/ru/USAGE.md	docs/de/USAGE.md	docs/fr/USAGE.md	docs/es/USAGE.md	docs/it/USAGE.md
+README.md	a26690f5720a9c40c17bf9255f4d6bb87082720b203b925ab018c477bce00d9e	H:1222222|F:6	docs/ru/README.md	docs/de/README.md	docs/fr/README.md	docs/es/README.md	docs/it/README.md
+docs/INSTALL.md	2b44f73f8d59eba524797ccd22e1a96c1f51c5f54cfaeb6e50c72dd0f48cdc62	H:1222222222222|F:18	docs/ru/INSTALL.md	docs/de/INSTALL.md	docs/fr/INSTALL.md	docs/es/INSTALL.md	docs/it/INSTALL.md
+docs/USAGE.md	b699178fe35289fb106dd81214658b8ac24f6a289305299c6e5731118d9df5d7	H:1222222|F:0	docs/ru/USAGE.md	docs/de/USAGE.md	docs/fr/USAGE.md	docs/es/USAGE.md	docs/it/USAGE.md
 docs/HOW-IT-WORKS.md	11365419a21c2d3cc0414c83eac7acab980fbe89a997f0c7e84af120cc4ce7bd	H:1222222|F:0	docs/ru/HOW-IT-WORKS.md	docs/de/HOW-IT-WORKS.md	docs/fr/HOW-IT-WORKS.md	docs/es/HOW-IT-WORKS.md	docs/it/HOW-IT-WORKS.md
-docs/AGENT-INSTALL.md	765fa6d50d3a51bc2f6729c8371ebd3767273a69e24e0b4acf8d5f2c067642ee	H:122|F:4	docs/ru/AGENT-INSTALL.md	docs/de/AGENT-INSTALL.md	docs/fr/AGENT-INSTALL.md	docs/es/AGENT-INSTALL.md	docs/it/AGENT-INSTALL.md
+docs/AGENT-INSTALL.md	7bd5d2f1ab582b3116c4dc9eb14c1038f93a4f643e0fde136d78ae48c4da199c	H:122|F:4	docs/ru/AGENT-INSTALL.md	docs/de/AGENT-INSTALL.md	docs/fr/AGENT-INSTALL.md	docs/es/AGENT-INSTALL.md	docs/it/AGENT-INSTALL.md

@@ -1,6 +1,6 @@
 # Third-party notices
 
-prompt-clarifier is licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE)).
+Zecaro prompt clarifier is licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE)).
 
 The rules and samples summarise techniques and wording patterns from the following open-source
 projects and publications. No source code from them is included in this repository.

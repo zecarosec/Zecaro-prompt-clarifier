@@ -1,6 +1,6 @@
 {
   "type": "object",
-  "description": "Output schema for the analysis agent of prompt-clarifier (stages 1 and 3). Pass it with the delegation: in Hermes as the output_schema parameter (enforced); in every other harness paste the schema into the brief, require one JSON object in the reply and check the fields in the orchestrator (references/harnesses.md). Every question arrives as a record with separate fields and the recommended options are checked as one set. The agent does not assemble the prompt yet - stage 4 continues the same agent with the person's answers verbatim (or starts a fresh assembly agent where the harness cannot continue one, as SKILL.md allows).",
+  "description": "Output schema for the analysis agent of Zecaro prompt clarifier (stages 1 and 3). Pass it with the delegation: in Hermes as the output_schema parameter (enforced); in every other harness paste the schema into the brief, require one JSON object in the reply and check the fields in the orchestrator (references/harnesses.md). Every question arrives as a record with separate fields and the recommended options are checked as one set. The agent does not assemble the prompt yet - stage 4 continues the same agent with the person's answers verbatim (or starts a fresh assembly agent where the harness cannot continue one, as SKILL.md allows).",
   "properties": {
     "stated": {
       "type": "array",

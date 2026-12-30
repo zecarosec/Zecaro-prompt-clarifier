@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Install the prompt-clarifier skill for Hermes Agent, Claude Code or another Agent Skills harness.
+  Install the Zecaro prompt clarifier skill for Hermes Agent, Claude Code or another Agent Skills harness.
 
 .DESCRIPTION
   Copies prompt-clarifier/ into the skills folder, moves an earlier copy aside

@@ -1,6 +1,6 @@
 # Instalación
 
-prompt-clarifier es una carpeta de archivos de texto más un script de Python opcional. El instalador la copia en la carpeta de skills de Hermes Agent, Claude Code u otro harness del estándar Agent Skills (Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI, Antigravity, Kilo Code) y rellena la ruta de la carpeta de datos en `SKILL.md`.
+Zecaro prompt clarifier es una carpeta de archivos de texto más un script de Python opcional. El instalador la copia en la carpeta de skills de Hermes Agent, Claude Code u otro harness del estándar Agent Skills (Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI, Antigravity, Kilo Code) y rellena la ruta de la carpeta de datos en `SKILL.md`.
 
 ## Qué hace el instalador
 

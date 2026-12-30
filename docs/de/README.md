@@ -1,6 +1,6 @@
-# prompt-clarifier
+# Zecaro Prompt Clarifier
 
-**Ein Skill für Coding-Agenten — Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI, Antigravity und weitere Agent-Skills-Harnesses — der einen Prompt-Entwurf prüft, bevor der Agent ihn ausführt.**
+**Zecaro prompt clarifier ist ein Skill für Coding-Agenten — Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI, Antigravity und weitere Agent-Skills-Harnesses — der einen Prompt-Entwurf prüft, bevor der Agent ihn ausführt.**
 Er prüft den Prompt anhand von 4 Kriterien (Eindeutigkeit, Vollständigkeit, Eingabedaten, erwartetes Ergebnis), stellt Rückfragen über das Ask-Tool des Harness (`clarify` in Hermes, `AskUserQuestion` in Claude Code und ZCode, `request_user_input` in Codex, `ask_user_question` in DeepSeek Harness, `question` in OpenCode, `ask_user` in OpenClaw, Copilot CLI und Gemini CLI, ein Textblock, wenn das Harness keines hat), stellt den verfeinerten Prompt mit expliziten Annahmen zusammen und führt die Aufgabe — nach einer ausdrücklichen Bestätigung — aus und übergibt das Ergebnis an eine unabhängige Abnahme.
 
 [English](../../README.md) · [Русский](../ru/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md)
@@ -35,7 +35,7 @@ PowerShell (Windows):
 
 Für andere Harnesses fügen Sie ein Zielflag hinzu: `--claude` (Claude Code), `--agents` (das universelle Root `~/.agents/skills`, das Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw mit seinem Standard-State-Ordner, Gemini CLI, Copilot CLI, Antigravity und Kilo Code lesen), `--codex`, `--dsh`, `--zcode`, `--opencode`, `--openclaw`, `--cursor`, `--copilot`, `--gemini`, `--antigravity`; PowerShell: `-Claude`, `-Agents`, `-Codex`, `-Dsh`, `-Zcode`, `-Opencode`, `-Openclaw`, `-Cursor`, `-Copilot`, `-Gemini`, `-Antigravity`. Die Flag-Tabelle steht in [docs/INSTALL.md](INSTALL.md).
 
-Oder bitten Sie Ihren Agenten: "Install the prompt-clarifier skill from this repository following docs/AGENT-INSTALL.md."
+Oder bitten Sie Ihren Agenten: "Install the Zecaro prompt clarifier skill from this repository following docs/AGENT-INSTALL.md."
 
 Einzelheiten, Flags, manuelle Installation, Aktualisierung und Entfernung: [docs/INSTALL.md](INSTALL.md).
 

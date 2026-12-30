@@ -1,4 +1,4 @@
-# Rules: prompt-clarifier
+# Rules: Zecaro Prompt Clarifier
 
 | # | When | What I do | Why | How to check | Source |
 |---|---|---|---|---|---|

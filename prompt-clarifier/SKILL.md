@@ -2,7 +2,7 @@
 name: prompt-clarifier
 description: "Check a draft prompt before an agent runs it: 4 criteria, clarifying questions, assumptions, confirmation. Use when the person says 'clarify this prompt', 'check my prompt', 'turn this into an agent task', «уточни задачу», «проверь мой промпт», «уточни промпт», or /prompt-clarifier."
 when_to_use: "Trigger phrases: 'check my prompt', 'clarify this prompt', 'clarify my prompt', 'clarify the task', 'clarify it', 'improve this prompt', 'refine this prompt', 'turn this into an agent task', 'write a task for an agent', 'help me think this through', 'is my prompt clear?', 'did I phrase this task right?'; Deutsch: «prüfe meinen Prompt», «kläre diese Aufgabe», «formuliere das für einen Agenten»; Français: «vérifie mon prompt», «clarifie cette demande», «formule ça pour un agent»; Español: «revisa mi prompt», «aclara esta tarea», «formula esto para un agente»; Italiano: «controlla il mio prompt», «chiarisci questa richiesta», «formula questo per un agente»; Русский: «уточни», «уточни задачу», «подумай как», «проверь мой промпт», «уточни промпт», «сформулируй задачу для агента», «правильно ли я поставил задачу». Not for: a complete request the person just wants executed."
-version: "0.9.2"
+version: "0.9.3"
 author: "Stanislav Pilipenko"
 license: "Apache-2.0"
 metadata:
@@ -10,7 +10,7 @@ metadata:
     tags: [prompts, clarification, agents, clarify]
 ---
 
-# Prompt check and clarification
+# Zecaro Prompt Clarifier
 
 Takes a draft prompt for an agent, checks it against 4 criteria, asks clarifying questions through the harness ask tool (Hermes `clarify`; Claude Code and ZCode `AskUserQuestion`; Codex `request_user_input`; DeepSeek Harness `ask_user_question`; OpenCode `question`; OpenClaw, Copilot CLI and Gemini CLI `ask_user`; Cline, Kilo Code and Roo Code `ask_followup_question`; a text block when the harness has none), assembles the refined prompt, lists the assumptions it made, and - after confirmation - runs the task itself. The same skill runs in every harness listed in [references/harnesses.md](references/harnesses.md): detect your harness there and keep to its row.
 

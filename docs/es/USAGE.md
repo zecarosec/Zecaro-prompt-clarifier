@@ -8,7 +8,7 @@ Di lo que quieres en el idioma en el que vas a escribir el prompt:
 - «уточни», «уточни задачу», «подумай как», «проверь мой промпт», «уточни промпт»;
 - o escribe `/prompt-clarifier` (en Codex CLI, ZCode y OpenClaw: `$prompt-clarifier`; Codex también lo muestra en `/skills`; OpenClaw además acepta `/skill prompt-clarifier`) y pega el borrador.
 
-La skill funciona en Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI y Antigravity; los nombres de herramientas y los límites de cada harness están en [prompt-clarifier/references/harnesses.md](../../prompt-clarifier/references/harnesses.md).
+Zecaro prompt clarifier funciona en Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI y Antigravity; los nombres de herramientas y los límites de cada harness están en [prompt-clarifier/references/harnesses.md](../../prompt-clarifier/references/harnesses.md).
 
 No la invoques cuando el prompt ya está completo y solo quieres que la tarea se haga, ni cuando necesitas una respuesta en lugar de un prompt.
 

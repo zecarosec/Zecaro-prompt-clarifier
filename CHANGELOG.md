@@ -1,8 +1,19 @@
 # Changelog
 
-All notable changes to prompt-clarifier are documented in this file.
+All notable changes to Zecaro prompt clarifier are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [0.9.3] — 2026-12-30
+
+### Changed
+
+- Product name: `Zecaro prompt clarifier` in the README, INSTALL, USAGE and AGENT-INSTALL docs (six
+  languages), `NOTICE`, `THIRD-PARTY-NOTICES.md`, this file's header, the reference headers, the
+  acceptance message template, the calendar helper docstring, the schema description and the
+  installer help text; headings use the Title Case form `Zecaro Prompt Clarifier`. Technical
+  identifiers stay: skill `name: prompt-clarifier`, the `prompt-clarifier/` folder,
+  `/prompt-clarifier` commands, install paths, `prompt-clarifier-data` and the repository slug.
 
 ## [0.9.2] — 2026-12-30
 

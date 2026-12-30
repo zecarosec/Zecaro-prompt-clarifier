@@ -1,4 +1,4 @@
-# Acceptance rules: prompt-clarifier
+# Acceptance rules: Zecaro Prompt Clarifier
 
 The acceptor checks only the result. It does not review how the skill is built or how the executor reasoned.
 
@@ -77,7 +77,7 @@ When the pass runs after execution (rule 55), the handover file must itself carr
 At most 3. After the last round, on the same violation twice in a row, or when the money cap is hit - stop and message the person.
 
 ## Message to the person
-prompt-clarifier: result not accepted after [N] rounds.
+Zecaro prompt clarifier: result not accepted after [N] rounds.
 Folder: [full path to the project folder], run [date and time] in runs/journal.md
 What came out: [path or 2 lines]
 What is wrong: [violations]

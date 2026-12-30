@@ -1,6 +1,6 @@
-# prompt-clarifier
+# Zecaro Prompt Clarifier
 
-**A skill for coding agents - Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI, Antigravity and other Agent Skills harnesses - that checks a draft prompt before the agent runs it.**
+**Zecaro prompt clarifier is a skill for coding agents - Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI, Antigravity and other Agent Skills harnesses - that checks a draft prompt before the agent runs it.**
 It tests the prompt against 4 criteria (unambiguity, completeness, input data, expected result), asks clarifying questions through the harness ask tool (`clarify` in Hermes, `AskUserQuestion` in Claude Code and ZCode, `request_user_input` in Codex, `ask_user_question` in DeepSeek Harness, `question` in OpenCode, `ask_user` in OpenClaw, Copilot CLI and Gemini CLI, a text block when the harness has none), assembles the refined prompt with explicit assumptions, and — after an explicit confirmation — runs the task and hands the result to an independent acceptance pass.
 
 [English](README.md) · [Русский](docs/ru/README.md) · [Deutsch](docs/de/README.md) · [Français](docs/fr/README.md) · [Español](docs/es/README.md) · [Italiano](docs/it/README.md)
@@ -35,7 +35,7 @@ PowerShell (Windows):
 
 For other harnesses add a target flag: `--claude` (Claude Code), `--agents` (the universal `~/.agents/skills` root read by Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw with its default state dir, Gemini CLI, Copilot CLI, Antigravity and Kilo Code), `--codex`, `--dsh`, `--zcode`, `--opencode`, `--openclaw`, `--cursor`, `--copilot`, `--gemini`, `--antigravity`; PowerShell: `-Claude`, `-Agents`, `-Codex`, `-Dsh`, `-Zcode`, `-Opencode`, `-Openclaw`, `-Cursor`, `-Copilot`, `-Gemini`, `-Antigravity`. The flag table is in [docs/INSTALL.md](docs/INSTALL.md).
 
-Or ask your agent: "Install the prompt-clarifier skill from this repository following docs/AGENT-INSTALL.md."
+Or ask your agent: "Install the Zecaro prompt clarifier skill from this repository following docs/AGENT-INSTALL.md."
 
 Details, flags, manual installation, update and removal: [docs/INSTALL.md](docs/INSTALL.md).
 

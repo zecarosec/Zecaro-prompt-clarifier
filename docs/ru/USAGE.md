@@ -8,7 +8,7 @@
 - «уточни», «уточни задачу», «подумай как», «проверь мой промпт», «уточни промпт»;
 - или введите `/prompt-clarifier` (в Codex CLI, ZCode и OpenClaw — `$prompt-clarifier`; Codex также показывает его в `/skills`; в OpenClaw ещё и `/skill prompt-clarifier`) и вставьте черновик.
 
-Навык работает в Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI и Antigravity; названия инструментов и лимиты каждого harness — в [prompt-clarifier/references/harnesses.md](../../prompt-clarifier/references/harnesses.md).
+Zecaro prompt clarifier работает в Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI и Antigravity; названия инструментов и лимиты каждого harness — в [prompt-clarifier/references/harnesses.md](../../prompt-clarifier/references/harnesses.md).
 
 Не вызывайте навык, когда промпт уже полный и вам нужно просто выполнить задачу, или когда вам нужен ответ, а не промпт.
 

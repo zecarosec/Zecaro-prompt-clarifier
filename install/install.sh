@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# prompt-clarifier installer: macOS, Linux, WSL, Git Bash on Windows
+# Zecaro prompt clarifier installer: macOS, Linux, WSL, Git Bash on Windows
 set -euo pipefail
 
 SRC_DIR="$(cd "$(dirname "$0")/.." && pwd)/prompt-clarifier"
@@ -105,7 +105,7 @@ DEST="$TARGET_ROOT/prompt-clarifier"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 VERSION="$(awk -F'"' '/^version:/ {print $2; exit}' "$SRC_DIR/SKILL.md" || true)"
 
-echo "prompt-clarifier ${VERSION:-?} installer"
+echo "Zecaro prompt clarifier ${VERSION:-?} installer"
 echo "Source: $SRC_DIR"
 echo "Target: $DEST"
 

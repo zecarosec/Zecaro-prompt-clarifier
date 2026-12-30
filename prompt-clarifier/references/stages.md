@@ -1,4 +1,4 @@
-# Stages: prompt-clarifier
+# Stages: Zecaro Prompt Clarifier
 
 The orchestrator runs the stages in order. A stage's result moves on only after the stage is accepted. No more than 3 rounds per stage, then the person decides.
 

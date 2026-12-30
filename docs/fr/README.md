@@ -1,6 +1,6 @@
-# prompt-clarifier
+# Zecaro Prompt Clarifier
 
-**Une skill pour les agents de codage — Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI, Antigravity et d'autres harness au standard Agent Skills — qui vérifie un prompt brouillon avant que l'agent ne l'exécute.**
+**Zecaro prompt clarifier est une skill pour les agents de codage — Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI, Antigravity et d'autres harness au standard Agent Skills — qui vérifie un prompt brouillon avant que l'agent ne l'exécute.**
 Elle teste le prompt sur 4 critères (non-ambiguïté, complétude, données d'entrée, résultat attendu), pose des questions de clarification via l'outil de question du harness (`clarify` dans Hermes, `AskUserQuestion` dans Claude Code et ZCode, `request_user_input` dans Codex, `ask_user_question` dans DeepSeek Harness, `question` dans OpenCode, `ask_user` dans OpenClaw, Copilot CLI et Gemini CLI, un bloc texte si le harness n'en a pas), assemble le prompt affiné avec des hypothèses explicites et — après une confirmation explicite — exécute la tâche puis confie le résultat à une passe d'acceptation indépendante.
 
 [English](../../README.md) · [Русский](../ru/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md)
@@ -35,7 +35,7 @@ PowerShell (Windows) :
 
 Pour les autres harness, ajoutez une option de cible : `--claude` (Claude Code), `--agents` (la racine universelle `~/.agents/skills` lue par Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw avec son dossier d'état par défaut, Gemini CLI, Copilot CLI, Antigravity et Kilo Code), `--codex`, `--dsh`, `--zcode`, `--opencode`, `--openclaw`, `--cursor`, `--copilot`, `--gemini`, `--antigravity` ; PowerShell : `-Claude`, `-Agents`, `-Codex`, `-Dsh`, `-Zcode`, `-Opencode`, `-Openclaw`, `-Cursor`, `-Copilot`, `-Gemini`, `-Antigravity`. Le tableau des options est dans [docs/INSTALL.md](INSTALL.md).
 
-Ou demandez à votre agent : « Installe la skill prompt-clarifier depuis ce dépôt en suivant docs/AGENT-INSTALL.md. »
+Ou demandez à votre agent : « Installe la skill Zecaro prompt clarifier depuis ce dépôt en suivant docs/AGENT-INSTALL.md. »
 
 Détails, options, installation manuelle, mise à jour et désinstallation : [docs/INSTALL.md](INSTALL.md).
 

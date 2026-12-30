@@ -8,7 +8,7 @@ Sagen Sie in der Sprache, in der Sie den Prompt schreiben werden, was Sie wollen
 - «уточни», «уточни задачу», «подумай как», «проверь мой промпт», «уточни промпт»;
 - oder geben Sie `/prompt-clarifier` ein (in Codex CLI, ZCode und OpenClaw `$prompt-clarifier`; Codex führt es auch unter `/skills` auf; OpenClaw außerdem `/skill prompt-clarifier`) und fügen den Entwurf ein.
 
-Der Skill läuft in Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI und Antigravity; die Tool-Namen und Grenzen jedes Harness stehen in [prompt-clarifier/references/harnesses.md](../../prompt-clarifier/references/harnesses.md).
+Zecaro prompt clarifier läuft in Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI und Antigravity; die Tool-Namen und Grenzen jedes Harness stehen in [prompt-clarifier/references/harnesses.md](../../prompt-clarifier/references/harnesses.md).
 
 Rufen Sie es nicht auf, wenn der Prompt bereits vollständig ist und Sie nur die Aufgabe erledigt haben wollen, oder wenn Sie eine Antwort statt eines Prompts brauchen.
 

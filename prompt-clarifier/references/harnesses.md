@@ -1,4 +1,4 @@
-# Harness ports: prompt-clarifier
+# Harness ports: Zecaro Prompt Clarifier
 
 The stages, the 63 rules and the acceptance rules are the same in every harness. What differs is the **ports**: the ask tool, the delegation tool, the field names, the per-call caps, the result shape and the folder the skill lives in. Detect your harness from the tools you actually have and use its row everywhere in `SKILL.md` and `rules.md`.
 

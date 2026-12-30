@@ -1,12 +1,12 @@
-# Установка prompt-clarifier по промпту агента
+# Установка Zecaro Prompt Clarifier по промпту агента
 
-Эта страница написана для ИИ-агента, которого человек попросил установить навык prompt-clarifier. Выполните шаги ниже и расскажите, что вы сделали.
+Эта страница написана для ИИ-агента, которого человек попросил установить навык Zecaro prompt clarifier. Выполните шаги ниже и расскажите, что вы сделали.
 
 ## Запрос человека
 
 Человек говорит примерно так:
 
-> Установи навык prompt-clarifier из <repository or folder path> для <harness: Hermes Agent / Claude Code / Codex CLI / DeepSeek Harness / ZCode / OpenCode / ...>. Используй папку данных <path>.
+> Установи навык Zecaro prompt clarifier из <repository or folder path> для <harness: Hermes Agent / Claude Code / Codex CLI / DeepSeek Harness / ZCode / OpenCode / ...>. Используй папку данных <path>.
 
 Если человек не назвал папку данных, спросите о ней или выберите `<home>/prompt-clarifier-data` и скажите об этом.
 

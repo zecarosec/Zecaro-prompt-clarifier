@@ -1,4 +1,4 @@
-# Samples and why they work: prompt-clarifier
+# Samples and why they work: Zecaro Prompt Clarifier
 
 | Sample | Technique | Why it works | How to check with a signal |
 |---|---|---|---|

@@ -1,12 +1,12 @@
-# prompt-clarifier über einen Agenten-Prompt installieren
+# Zecaro Prompt Clarifier über einen Agenten-Prompt installieren
 
-Diese Seite ist für einen KI-Agenten geschrieben, den die Person gebeten hat, den Skill prompt-clarifier zu installieren. Folgen Sie den Schritten unten und berichten Sie, was Sie getan haben.
+Diese Seite ist für einen KI-Agenten geschrieben, den die Person gebeten hat, den Skill Zecaro prompt clarifier zu installieren. Folgen Sie den Schritten unten und berichten Sie, was Sie getan haben.
 
 ## Die Anfrage der Person
 
 Die Person sagt etwa:
 
-> Installiere den Skill prompt-clarifier aus <Repository- oder Ordnerpfad> für <Harness: Hermes Agent / Claude Code / Codex CLI / DeepSeek Harness / ZCode / OpenCode / ...>. Verwende den Datenordner <Pfad>.
+> Installiere den Skill Zecaro prompt clarifier aus <Repository- oder Ordnerpfad> für <Harness: Hermes Agent / Claude Code / Codex CLI / DeepSeek Harness / ZCode / OpenCode / ...>. Verwende den Datenordner <Pfad>.
 
 Wenn die Person den Datenordner nicht genannt hat, fragen Sie danach oder wählen Sie `<home>/prompt-clarifier-data` und sagen Sie es.
 

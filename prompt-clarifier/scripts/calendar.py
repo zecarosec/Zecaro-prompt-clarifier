@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Calendar helper for prompt-clarifier: every date in a plan is computed here, never in the head.
+"""Calendar helper for Zecaro prompt clarifier: every date in a plan is computed here, never in the head.
 
 Usage:
     python calendar.py 2026-12-01 2026-12-31
