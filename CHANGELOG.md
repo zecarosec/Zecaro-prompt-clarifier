@@ -4,6 +4,25 @@ All notable changes to prompt-clarifier are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.9.1] — 2026-12-30
+
+### Added
+
+- OpenClaw harness port: `ask_user` (1-3 questions per call, 2-4 options, `header` cut to 12
+  characters, "(Recommended)" in the first label, `no_answer` on expiry or cancel = skipped),
+  `sessions_spawn` with `sessions_send` (`mode: "resume"`) and `sessions_yield`, skill folders
+  `<state-dir>/skills` (`~/.openclaw/skills`) and `<workspace>/skills`, `{baseDir}` for the skill
+  folder, invoke `/prompt-clarifier`, `/skill prompt-clarifier` or `$prompt-clarifier`.
+- Installer targets `--openclaw` / `-Openclaw` (`$OPENCLAW_STATE_DIR/skills` or `~/.openclaw/skills`);
+  `--agents` / `-Agents` now also covers OpenClaw with its default state dir.
+
+### Changed
+
+- `SKILL.md`, `references/rules.md`, `references/stages.md`, `references/acceptance.md`,
+  `references/samples.md`, `references/harnesses.md` and `templates/analysis-questions.schema.json`
+  name OpenClaw next to the other harnesses; docs (README, INSTALL, USAGE, HOW-IT-WORKS,
+  AGENT-INSTALL) in six languages updated for OpenClaw.
+
 ## [0.9.0] — 2026-12-29
 
 ### Added

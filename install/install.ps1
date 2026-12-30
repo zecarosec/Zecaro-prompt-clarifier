@@ -9,7 +9,7 @@
 
   Harness targets: -Hermes (default), -Claude, -Agents (universal ~/.agents/skills),
   -Codex (same universal root), -Dsh, -Zcode, -Opencode, -Cursor, -Copilot, -Gemini,
-  -Antigravity, or an explicit -To <dir>.
+  -Antigravity, -Openclaw, or an explicit -To <dir>.
 
 .EXAMPLE
   .\install\install.ps1 -Data "$HOME\prompt-clarifier-data"
@@ -36,7 +36,8 @@ param(
   [switch]$Cursor,
   [switch]$Copilot,
   [switch]$Gemini,
-  [switch]$Antigravity
+  [switch]$Antigravity,
+  [switch]$Openclaw
 )
 
 $ErrorActionPreference = "Stop"
@@ -57,6 +58,7 @@ if ($Cursor) { $Modes += "cursor" }
 if ($Copilot) { $Modes += "copilot" }
 if ($Gemini) { $Modes += "gemini" }
 if ($Antigravity) { $Modes += "antigravity" }
+if ($Openclaw) { $Modes += "openclaw" }
 if ($Hermes) { $Modes += "hermes" }
 if ($Modes.Count -gt 1) {
   throw "Choose one harness target, not: $($Modes -join ', ')"
@@ -92,6 +94,11 @@ if (-not $CustomTo) {
     "copilot" { $To = Join-Path $HOME ".copilot\skills" }
     "gemini" { $To = Join-Path $HOME ".gemini\skills" }
     "antigravity" { $To = Join-Path $HOME ".gemini\config\skills" }
+    "openclaw" {
+      $OcState = $env:OPENCLAW_STATE_DIR
+      if ([string]::IsNullOrWhiteSpace($OcState)) { $OcState = Join-Path $HOME ".openclaw" }
+      $To = Join-Path $OcState "skills"
+    }
   }
 }
 
@@ -159,8 +166,10 @@ if ($Mode -eq "hermes") {
 } elseif ($Mode -eq "claude") {
   Write-Host "Start a new Claude Code session: the skill shows up as /prompt-clarifier."
 } elseif ($Mode -eq "agents" -or $Mode -eq "codex") {
-  Write-Host "One install covers Codex CLI, DeepSeek Harness, ZCode, OpenCode, Gemini CLI, Copilot CLI, Antigravity and Kilo Code (root: $To)."
+  Write-Host "One install covers Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw (default state dir), Gemini CLI, Copilot CLI, Antigravity and Kilo Code (root: $To)."
   Write-Host "Start a new session in your harness: Codex lists it under /skills and invokes it as `$prompt-clarifier."
+} elseif ($Mode -eq "openclaw") {
+  Write-Host "Start a new session in OpenClaw (/new) or run 'openclaw gateway restart': the skill is read from $Dest; invoke /skill prompt-clarifier or /prompt-clarifier."
 } else {
   Write-Host "Start a new session in your harness: the skill is read from $Dest."
 }

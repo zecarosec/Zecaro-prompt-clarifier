@@ -60,10 +60,10 @@ When the pass runs after execution (rule 55), the handover file must itself carr
 ## Thresholds
 | Criterion | Threshold | How to check |
 |---|---|---|
-| Questions in the block | at most 10; at most the harness per-call cap (Hermes 5, Claude Code and ZCode 4, Codex 3; references/harnesses.md) | count the ask-tool log and calls |
-| Options per question | ask tool: at most 4 explicit + Other (Codex 2-3); text fallback: at most 5 + "own" | count |
+| Questions in the block | at most 10; at most the harness per-call cap (Hermes 5, Claude Code and ZCode 4, Codex 3, OpenClaw 3; references/harnesses.md) | count the ask-tool log and calls |
+| Options per question | ask tool: at most 4 explicit + Other (Codex 2-3, OpenClaw 2-4); text fallback: at most 5 + "own" | count |
 | Recommended first choice per question | exactly one | count |
-| Ask-tool statuses | every skipped/unanswered question has a default (Claude Code ~60 s timeout, ZCode 5-minute auto-close and Codex non-blocking with no answer count as skipped); an open-ended question has a follow-up or a named stop reason; cancelled is not defaulted | check the log |
+| Ask-tool statuses | every skipped/unanswered question has a default (Claude Code ~60 s timeout, ZCode 5-minute auto-close, Codex non-blocking with no answer and OpenClaw `no_answer` count as skipped); an open-ended question has a follow-up or a named stop reason; cancelled is not defaulted | check the log |
 | Recompute discrepancy | 0 | recompute by code or by hand |
 | Criteria covered | 4 of 4 | from the check table |
 | Rows of a fixed grid without a content source | 0 | walk the grid unit by unit |

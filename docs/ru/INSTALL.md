@@ -1,6 +1,6 @@
 # Установка
 
-prompt-clarifier — это папка текстовых файлов плюс один необязательный Python-скрипт. Установщик копирует её в папку навыков Hermes Agent, Claude Code или другого harness со стандартом Agent Skills (Codex CLI, DeepSeek Harness, ZCode, OpenCode, Cursor, Copilot CLI, Gemini CLI, Antigravity, Kilo Code) и подставляет путь к папке данных в `SKILL.md`.
+prompt-clarifier — это папка текстовых файлов плюс один необязательный Python-скрипт. Установщик копирует её в папку навыков Hermes Agent, Claude Code или другого harness со стандартом Agent Skills (Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw, Cursor, Copilot CLI, Gemini CLI, Antigravity, Kilo Code) и подставляет путь к папке данных в `SKILL.md`.
 
 ## Что делает установщик
 
@@ -36,7 +36,7 @@ cd prompt-clarifier-src
 
 Куда устанавливается: `$HERMES_HOME/skills/productivity/prompt-clarifier`. Если `HERMES_HOME` не задан: `~/.hermes` в macOS и Linux, `%LOCALAPPDATA%\hermes` в Windows.
 
-Другие цели: `--claude` (Claude Code), `--agents` (универсальный корень `~/.agents/skills`, который читают Codex CLI, DeepSeek Harness, ZCode, OpenCode, Gemini CLI, Copilot CLI, Antigravity и Kilo Code), `--codex`, `--dsh`, `--zcode`, `--opencode`, `--cursor`, `--copilot`, `--gemini`, `--antigravity` — см. таблицу флагов ниже.
+Другие цели: `--claude` (Claude Code), `--agents` (универсальный корень `~/.agents/skills`, который читают Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw со стандартной папкой состояния, Gemini CLI, Copilot CLI, Antigravity и Kilo Code), `--codex`, `--dsh`, `--zcode`, `--opencode`, `--openclaw`, `--cursor`, `--copilot`, `--gemini`, `--antigravity` — см. таблицу флагов ниже.
 
 ## Установка для Claude Code и других harness
 
@@ -54,7 +54,7 @@ PowerShell:
 
 Целевая папка — `~/.claude/skills/prompt-clarifier`.
 
-Другие harness: `bash install/install.sh --agents --data "$HOME/prompt-clarifier-data"` устанавливает в универсальный `~/.agents/skills/prompt-clarifier`; для родных папок harness используйте `--dsh`, `--zcode`, `--opencode`, `--cursor`, `--copilot`, `--gemini` или `--antigravity`. PowerShell принимает `-Agents`, `-Codex`, `-Dsh`, `-Zcode`, `-Opencode`, `-Cursor`, `-Copilot`, `-Gemini`, `-Antigravity`; `-Hermes` и `-Claude` тоже есть.
+Другие harness: `bash install/install.sh --agents --data "$HOME/prompt-clarifier-data"` устанавливает в универсальный `~/.agents/skills/prompt-clarifier`; для родных папок harness используйте `--dsh`, `--zcode`, `--opencode`, `--openclaw`, `--cursor`, `--copilot`, `--gemini` или `--antigravity`. PowerShell принимает `-Agents`, `-Codex`, `-Dsh`, `-Zcode`, `-Opencode`, `-Openclaw`, `-Cursor`, `-Copilot`, `-Gemini`, `-Antigravity`; `-Hermes` и `-Claude` тоже есть.
 
 ## Параметры установщика
 
@@ -63,11 +63,12 @@ PowerShell:
 | `--data <dir>` | `-Data <dir>` | папка данных; заменяет `[data folder]` в `SKILL.md` |
 | `--hermes` | `-Hermes` | установка для Hermes (по умолчанию): `<HERMES_HOME>/skills/productivity` |
 | `--claude` | `-Claude` | установка для Claude Code: `~/.claude/skills` |
-| `--agents` | `-Agents` | универсальный корень `~/.agents/skills` (Codex CLI, DeepSeek Harness, ZCode, OpenCode, Gemini CLI, Copilot CLI, Antigravity, Kilo Code) |
+| `--agents` | `-Agents` | универсальный корень `~/.agents/skills` (Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw со стандартной папкой состояния, Gemini CLI, Copilot CLI, Antigravity, Kilo Code) |
 | `--codex` | `-Codex` | тот же универсальный корень для Codex CLI (`$CODEX_HOME/skills` устарел) |
 | `--dsh` | `-Dsh` | DeepSeek Harness: `~/.dsh/skills` |
 | `--zcode` | `-Zcode` | ZCode: `~/.zcode/skills` |
 | `--opencode` | `-Opencode` | OpenCode: `~/.config/opencode/skills` |
+| `--openclaw` | `-Openclaw` | OpenClaw: `$OPENCLAW_STATE_DIR/skills` или `~/.openclaw/skills` |
 | `--cursor` | `-Cursor` | Cursor: `~/.cursor/skills` |
 | `--copilot` | `-Copilot` | Copilot CLI: `~/.copilot/skills` |
 | `--gemini` | `-Gemini` | Gemini CLI: `~/.gemini/skills` |
@@ -120,7 +121,7 @@ touch "/path/to/prompt-clarifier-data/runs/journal.md"
 hermes skills list --source local
 ```
 
-Для Hermes в списке должна быть строка `prompt-clarifier | productivity | local | enabled`. В любом harness в установленном `SKILL.md` не должно остаться `[data folder]`; откройте новый чат или сессию и вызовите навык (`/prompt-clarifier` в Hermes, Claude Code, Copilot CLI и Antigravity; `$prompt-clarifier` или `/skills` в Codex CLI; меню `/` в ZCode и OpenCode) или скажите "clarify this prompt: ..." или «уточни задачу: ...».
+Для Hermes в списке должна быть строка `prompt-clarifier | productivity | local | enabled`. В любом harness в установленном `SKILL.md` не должно остаться `[data folder]`; откройте новый чат или сессию и вызовите навык (`/prompt-clarifier` в Hermes, Claude Code, Copilot CLI и Antigravity; `/prompt-clarifier` или `/skill prompt-clarifier` в OpenClaw; `$prompt-clarifier` или `/skills` в Codex CLI; меню `/` в ZCode и OpenCode) или скажите "clarify this prompt: ..." или «уточни задачу: ...».
 
 ## Обновление
 

@@ -2,7 +2,7 @@
 
 The stages, the 63 rules and the acceptance rules are the same in every harness. What differs is the **ports**: the ask tool, the delegation tool, the field names, the per-call caps, the result shape and the folder the skill lives in. Detect your harness from the tools you actually have and use its row everywhere in `SKILL.md` and `rules.md`.
 
-Checked December 2026 against the harness documentation and sources: Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness (dsh), ZCode (Z.ai), OpenCode, Cursor, GitHub Copilot CLI, Gemini CLI, Antigravity, Cline/Kilo Code/Roo Code. When a harness is not listed, or a named tool is not in your tool list (disabled tool, subagent without it), fall back to the text block from rule 13 and say so.
+Checked December 2026 against the harness documentation and sources: Hermes Agent, Claude Code, Codex CLI, DeepSeek Harness (dsh), ZCode (Z.ai), OpenCode, OpenClaw, Cursor, GitHub Copilot CLI, Gemini CLI, Antigravity, Cline/Kilo Code/Roo Code. When a harness is not listed, or a named tool is not in your tool list (disabled tool, subagent without it), fall back to the text block from rule 13 and say so.
 
 ## Port table
 
@@ -14,6 +14,7 @@ Checked December 2026 against the harness documentation and sources: Hermes Agen
 | DeepSeek Harness (dsh) | `ask_user_question` | `subagent`, then `send_message` / `wait_agent` / `list_agents` / `interrupt_agent` | no - inline | user-invocable command catalog (`skill` tool for the model) |
 | ZCode (Z.ai) | `AskUserQuestion` | subagent (no nesting, no documented continue) | no - inline | `$prompt-clarifier` or the `/` menu |
 | OpenCode | `question` | `subagent` (returns a `sessionID`; pass it again to continue) | no - inline | `/` menu or the skill tool |
+| OpenClaw | `ask_user` | `sessions_spawn`, then `sessions_send` (mode `resume`) / `sessions_yield` | no - inline | `/prompt-clarifier` or `/skill prompt-clarifier` |
 | Cursor | `AskQuestion` | custom subagents (no documented continue) | no - inline | picked by the agent from `description` |
 | GitHub Copilot CLI | `ask_user` | `task` (run subagents), `write_agent` (message a running agent), `read_agent` | no - inline | `/prompt-clarifier` |
 | Gemini CLI | `ask_user` | subagents | no - inline | `activate_skill` (with a consent prompt) or a custom command |
@@ -72,6 +73,18 @@ Universal rules stay: at most 10 questions per run, at most two cards, 1-4 expli
 - Skill folders: `~/.config/opencode/skills`, `~/.claude/skills`, `~/.agents/skills`; project `.opencode/skills`, `.claude/skills`, `.agents/skills`. The skill id is its path - keep the folder named `prompt-clarifier`.
 - No JSON-schema enforcement: paste the schema into the brief and validate.
 
+### OpenClaw - `ask_user`
+- One call carries 1-3 questions (`questions` array). Each: `id` (snake_case answer key), `header` (short label, truncated to 12 characters - use a shortened group name), `question` (Markdown allowed), `options` (2-4, each `label` + optional `description`), `multiSelect` (optional). Put the recommended option first and add "(Recommended)" to its label; never add an "Other" option - the person can always type a free-text answer.
+- `timeoutSeconds` (per call; default 900, clamped 30-3600). On expiry or cancellation the result is `status: "no_answer"` and the agent continues with its best judgment - treat it as skipped, never as consent.
+- Result: `{ "status": "answered", "answers": { "answers": { "<id>": ["<label or free text>"] } } }`. Other statuses: `no_answer`, `ready_to_verify`, `action_unresolved`. The tool also has a `requiredAction` mode for a manual human step (not used by this skill).
+- Hidden subagents and ACP sessions do not have `ask_user`: only the orchestrator asks, which is what this skill does.
+- Subagents: `sessions_spawn` starts a background sub-agent session (returns a `runId`; context `isolated` by default or `fork`; `visible: true` for a child you want to open or steer). The child reports its result back to the parent; `sessions_yield` ends the turn and waits for the results. `sessions_send` sends a message to a session by `sessionKey`, `label` or `agentId`: `mode: "resume"` continues a paused child task, `followup` starts its own turn, `steer` joins the active run. `sessions_history` reads a transcript; `subagents` lists or cancels background runs. Subagents can spawn their own subagents up to depth 5 by default (`maxSpawnDepth` can lower it to 1).
+- No JSON-schema enforcement: paste the schema into the brief and validate.
+- Skill folders: `<workspace>/skills` (highest), `<workspace>/.agents/skills`, `~/.agents/skills` (only while the state dir is the default `~/.openclaw`), `<state-dir>/skills` (`~/.openclaw/skills`), extra dirs (`skills.load.extraDirs`) and plugin skills; subfolders up to 6 levels deep. The slug comes from the `name` field (or the directory name): lowercase letters, digits, hyphens.
+- Frontmatter: `name`, `description` (one line; guidance about 160 characters, hard cap 1,024 bytes; shown to the agent and in slash-command discovery), `user-invocable` (default true), `disable-model-invocation` (default false), optional `metadata.openclaw` gating (`requires.bins`, `requires.env`, `requires.config`, `os`). `when_to_use` is ignored.
+- In the body, `{baseDir}` resolves to the skill folder.
+- Invoke: the generated slash command `/prompt-clarifier` or `/skill prompt-clarifier`; `$prompt-clarifier` references the skill in a message (Control UI or channels). Reload with a new session (`/new`) or `openclaw gateway restart`; `openclaw skills list` and `openclaw skills check` show what the agent sees.
+
 ### GitHub Copilot CLI - `ask_user`
 - `ask_user` asks the person; `--no-ask-user` disables it (then use the text block).
 - Subagents: `task` runs subagents, `write_agent` sends a message to a running agent, `read_agent` checks status, `list_agents` lists them.
@@ -99,13 +112,13 @@ Print the grouped numbered list from rule 13 (2-4 groups, numbered options with 
 
 | Status | How to read it per harness |
 |---|---|
-| `answered` | Hermes: `status: answered`, text is `user_response`. Others: the chosen option (verbatim, including its label) or the free text typed under "Other" (Codex/DSH `is_other`, OpenCode free-form). |
-| `skipped` / `unanswered` | Hermes: `skipped` / `unanswered`. Claude Code: timeout (~60 s) or empty answer. Codex: no answer (non-blocking). DeepSeek Harness: empty `selected` and no custom answer. ZCode: empty answer after the 5-minute auto-close. |
+| `answered` | Hermes: `status: answered`, text is `user_response`. OpenClaw: `status: answered`, `answers.answers.<id>` holds the chosen labels or the free text. Others: the chosen option (verbatim, including its label) or the free text typed under "Other" (Codex/DSH `is_other`, OpenCode free-form). |
+| `skipped` / `unanswered` | Hermes: `skipped` / `unanswered`. Claude Code: timeout (~60 s) or empty answer. Codex: no answer (non-blocking). DeepSeek Harness: empty `selected` and no custom answer. ZCode: empty answer after the 5-minute auto-close. OpenClaw: `status: no_answer` (expired or canceled). |
 | `cancelled` | Hermes: `cancelled`. OpenCode: the question form was dismissed. Stop and ask what to change; do not default the batch. |
 | `timed_out` | Hermes: `timed_out`. DeepSeek Harness: timed mode expired. Claude Code / ZCode: the card closed with no answer. Keep the locked answers, default the rest to the first choice and say which. |
 | `undelivered` | Hermes: no chat surface. Elsewhere: the tool is not in the tool list - print the text block instead of stopping. |
 
-**Confirmation is never defaulted.** A skipped, unanswered, timed-out, auto-closed (ZCode) or cancelled confirmation is not consent; a non-blocking Codex question with no answer is not consent either. Only an explicit "Yes, run it" starts stage 7.
+**Confirmation is never defaulted.** A skipped, unanswered, timed-out, auto-closed (ZCode), `no_answer` (OpenClaw) or cancelled confirmation is not consent; a non-blocking Codex question with no answer is not consent either. Only an explicit "Yes, run it" starts stage 7.
 
 ## Delegation and continuation
 
@@ -115,6 +128,7 @@ Print the grouped numbered list from rule 13 (2-4 groups, numbered options with 
 | Codex CLI | `spawn_agent` | `send_input` (v2 `followup_task`) to the same agent | depth limit |
 | DeepSeek Harness | `subagent` | `send_message` to the child | depth limit |
 | OpenCode | `subagent` (returns `sessionID`) | `subagent` with the same `sessionID` | depth limit (one level by default) |
+| OpenClaw | `sessions_spawn` (background, returns `runId`) | `sessions_send` to the child with `mode: "resume"` (a plain send to your own paused child does the same); `sessions_yield` waits for results | allowed, depth up to 5 by default (`maxSpawnDepth`) |
 | Claude Code | Task subagent | no - new agent with the full brief | subagents cannot spawn subagents |
 | ZCode | subagent | no - new agent with the full brief | no nesting |
 | Cursor | custom subagent | no documented continue | - |
@@ -140,14 +154,15 @@ A continuation or subagent call that comes back `interrupted` or times out is no
 | DeepSeek Harness | `~/.dsh/skills/`, `~/.agents/skills/` | `.dsh/skills/`, `.agents/skills/` | `description` only; catalog cuts it at 500 characters | command catalog |
 | ZCode | `~/.zcode/skills/`, `~/.agents/skills/` | `.zcode/skills/`, `.agents/skills/` | `description` only; max 1,024; `name` lowercase/hyphen | `$prompt-clarifier`, `/` menu |
 | OpenCode | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` | `.opencode/skills/`, `.claude/skills/`, `.agents/skills/` | `name`, `description` | `/` or skill tool |
+| OpenClaw | `~/.openclaw/skills/`, `~/.agents/skills/` (default state dir only) | `<workspace>/skills/`, `<workspace>/.agents/skills/` | `description` only; one line, guidance ~160 characters, hard cap 1,024 bytes | `/prompt-clarifier`, `/skill prompt-clarifier`, `$prompt-clarifier` |
 | Cursor | `~/.cursor/skills/`, `~/.agents/skills/` | `.cursor/skills/`, `.agents/skills/` | `name`, `description` | picked by the agent |
 | Copilot CLI | `~/.copilot/skills/`, `~/.agents/skills/` | `.github/skills/`, `.agents/skills/`, `.claude/skills/` | `name`, `description` | `/prompt-clarifier` |
 | Gemini CLI | `~/.gemini/skills/`, `~/.agents/skills/` | `.gemini/skills/`, `.agents/skills/` | `name`, `description` | `activate_skill` |
 | Antigravity | `~/.gemini/config/skills/`, `~/.agents/skills/` | `.agents/skills/` (`.agent/skills/`) | `name`, `description` | `/prompt-clarifier` |
 
-The folder of the skill: `${HERMES_SKILL_DIR}` in Hermes and `${CLAUDE_SKILL_DIR}` in Claude Code are substituted by the harness; no other harness substitutes a folder variable - use the folder holding `SKILL.md` and the relative links from it (`references/`, `templates/`, `scripts/`).
+The folder of the skill: `${HERMES_SKILL_DIR}` in Hermes, `${CLAUDE_SKILL_DIR}` in Claude Code and `{baseDir}` in OpenClaw are substituted by the harness; no other harness substitutes a folder variable - use the folder holding `SKILL.md` and the relative links from it (`references/`, `templates/`, `scripts/`).
 
-One install covers most harnesses: `~/.agents/skills/prompt-clarifier` is read by Codex CLI, DeepSeek Harness, ZCode, OpenCode, Gemini CLI, Copilot CLI and Antigravity. Do not also install into `~/.codex/skills/` (deprecated) at the same time - a duplicate with a different precedence.
+One install covers most harnesses: `~/.agents/skills/prompt-clarifier` is read by Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw (with its default state dir), Gemini CLI, Copilot CLI and Antigravity. OpenClaw also reads its native `<state-dir>/skills` (`~/.openclaw/skills`). Do not also install into `~/.codex/skills/` (deprecated) at the same time - a duplicate with a different precedence.
 
 ## Timeouts and settings
 
@@ -159,6 +174,7 @@ One install covers most harnesses: `~/.agents/skills/prompt-clarifier` is read b
 | DeepSeek Harness | blocking by default; timed mode `mode: timed` + `timeoutMs` (`-1` = indefinite) |
 | ZCode | auto-resolution window about 5 minutes by default; disable it in the settings when the confirmation must wait |
 | OpenCode | depends on the client |
+| OpenClaw | `timeoutSeconds` per call: default 900, clamped 30-3600; expiry or cancel returns `status: no_answer` and the agent continues with its best judgment |
 
 Unattended turns: Hermes applies its approval policy after a background delegation result (rule 52; `approvals.unattended_mode: approve`). Other harnesses follow their own sandbox and approval rules; the skill's own rule does not change: write files directly, keep the journal append-only.
 
@@ -171,3 +187,4 @@ Unattended turns: Hermes applies its approval policy after a background delegati
 - **OpenCode**: the skill id is its path - the folder must be named `prompt-clarifier`.
 - **Claude Code listing**: `description` + `when_to_use` share a 1,536-character cap; keep `when_to_use` compact.
 - **Copilot CLI**: `--no-ask-user` turns the ask tool off - fall back to the text block.
+- **OpenClaw**: on timeout or cancel `ask_user` returns `no_answer` and the agent continues with its best judgment - never treat that as consent; hidden subagents have no ask tool; `when_to_use` is ignored; the skill-folder variable is `{baseDir}`, and `~/.agents/skills` is read only while the state dir is the default `~/.openclaw`.

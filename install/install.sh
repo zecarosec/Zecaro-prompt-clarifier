@@ -18,8 +18,9 @@ Harness targets (one of; default --hermes):
   --hermes       <HERMES_HOME>/skills/productivity   Hermes Agent
   --claude       ~/.claude/skills                    Claude Code
   --agents       ~/.agents/skills                    universal root: Codex CLI, DeepSeek
-                                                     Harness, ZCode, OpenCode, Gemini CLI,
-                                                     Copilot CLI, Antigravity, Kilo Code
+                                                     Harness, ZCode, OpenCode, OpenClaw
+                                                     (default state), Gemini CLI, Copilot CLI,
+                                                     Antigravity, Kilo Code
   --codex        ~/.agents/skills                    Codex CLI (same root as --agents)
   --dsh          ~/.dsh/skills                       DeepSeek Harness
   --zcode        ~/.zcode/skills                     ZCode
@@ -28,6 +29,7 @@ Harness targets (one of; default --hermes):
   --copilot      ~/.copilot/skills                   GitHub Copilot CLI
   --gemini       ~/.gemini/skills                    Gemini CLI
   --antigravity  ~/.gemini/config/skills             Antigravity
+  --openclaw     ~/.openclaw/skills                  OpenClaw (state dir)
   -h, --help     show this help
 
 Examples:
@@ -53,6 +55,7 @@ while [ $# -gt 0 ]; do
     --copilot) MODE="copilot"; shift ;;
     --gemini) MODE="gemini"; shift ;;
     --antigravity) MODE="antigravity"; shift ;;
+    --openclaw) MODE="openclaw"; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown option: $1" >&2; usage; exit 2 ;;
   esac
@@ -84,6 +87,7 @@ if [ -z "$TARGET_ROOT" ]; then
     copilot) TARGET_ROOT="$HOME/.copilot/skills" ;;
     gemini) TARGET_ROOT="$HOME/.gemini/skills" ;;
     antigravity) TARGET_ROOT="$HOME/.gemini/config/skills" ;;
+    openclaw) TARGET_ROOT="${OPENCLAW_STATE_DIR:-$HOME/.openclaw}/skills" ;;
   esac
 fi
 
@@ -171,8 +175,10 @@ case "$MODE" in
   claude)
     echo "Start a new Claude Code session: the skill shows up as /prompt-clarifier." ;;
   agents|codex)
-    echo "One install covers Codex CLI, DeepSeek Harness, ZCode, OpenCode, Gemini CLI, Copilot CLI, Antigravity and Kilo Code (root: $TARGET_ROOT)."
+    echo "One install covers Codex CLI, DeepSeek Harness, ZCode, OpenCode, OpenClaw (default state dir), Gemini CLI, Copilot CLI, Antigravity and Kilo Code (root: $TARGET_ROOT)."
     echo "Start a new session in your harness: Codex lists it under /skills and invokes it as \$prompt-clarifier." ;;
+  openclaw)
+    echo "Start a new session in OpenClaw (/new) or run 'openclaw gateway restart': the skill is read from $DEST; invoke /skill prompt-clarifier or /prompt-clarifier." ;;
   *)
     echo "Start a new session in your harness: the skill is read from $DEST." ;;
 esac
