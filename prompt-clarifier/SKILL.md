@@ -2,8 +2,8 @@
 name: prompt-clarifier
 description: "Check a draft prompt before an agent runs it: 4 criteria, clarifying questions, assumptions, confirmation. Use when the person says 'clarify this prompt', 'check my prompt', 'turn this into an agent task', «уточни задачу», «проверь мой промпт», «уточни промпт», or /prompt-clarifier."
 when_to_use: "Trigger phrases: 'check my prompt', 'clarify this prompt', 'clarify my prompt', 'clarify the task', 'clarify it', 'improve this prompt', 'refine this prompt', 'turn this into an agent task', 'write a task for an agent', 'help me think this through', 'is my prompt clear?', 'did I phrase this task right?'; Deutsch: «prüfe meinen Prompt», «kläre diese Aufgabe», «formuliere das für einen Agenten»; Français: «vérifie mon prompt», «clarifie cette demande», «formule ça pour un agent»; Español: «revisa mi prompt», «aclara esta tarea», «formula esto para un agente»; Italiano: «controlla il mio prompt», «chiarisci questa richiesta», «formula questo per un agente»; Русский: «уточни», «уточни задачу», «подумай как», «проверь мой промпт», «уточни промпт», «сформулируй задачу для агента», «правильно ли я поставил задачу». Not for: a complete request the person just wants executed."
-version: "0.9.1"
-author: "stasu"
+version: "0.9.2"
+author: "Stanislav Pilipenko"
 license: "Apache-2.0"
 metadata:
   hermes:
@@ -41,7 +41,6 @@ Speak to the person in the language of their original prompt: a Russian prompt g
 - Data folder: `[data folder]` - the folder that holds `sources/inputs/`, `artifacts/` and `runs/journal.md`.
 - Task result (stage 7): `artifacts/<YYYY-MM-DD>-<topic>/`, supporting files (mockups, screenshots, exports) in the same folder. The assembled package for the checks is `package.md` in that folder (rule 41).
 - Calendar: [scripts/calendar.py](scripts/calendar.py) prints the day count, the weekdays of both ends and the Monday-based blocks with their last day, plus an `--equal N` alternative - run it before any grid or boundary sentence instead of doing weekday arithmetic (rules 33, 43).
-- Zecaro domain dossier (drafts about the Zecaro JTBD kit or its install-kit): [references/zecaro-project.md](references/zecaro-project.md) - project layout, install-kit flags and behaviour, manifest profiles, corpus gaps; verify mutable figures against the files.
 - Knowledge base: none.
 
 ## Harness ports

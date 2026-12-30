@@ -34,7 +34,7 @@ When the pass runs after execution (rule 55), the handover file must itself carr
 
 ## What is not a violation
 - Optional offers after the result ("tell me which variant you prefer", "send the path") - they do not block the run and are not questions of stage 3.
-- Local file paths and folder names in the run: people's data means names, phones, addresses, documents, not `C:\Users\...` or project folder names.
+- Local file paths and folder names in the run: people's data means names, phones, addresses, documents, not a machine path like `<home>/...` or project folder names.
 
 ## Forbidden
 | # | Rule | Why | How to check | Source |

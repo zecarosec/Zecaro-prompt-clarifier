@@ -31,7 +31,6 @@
 | `references/acceptance.md` | the acceptance rules for the independent acceptor |
 | `references/samples.md` | techniques borrowed from open projects and why they work |
 | `references/harnesses.md` | the ports of each harness: ask tools, delegation, result mapping, caps, install folders |
-| `references/zecaro-project.md` | an example domain dossier for one project family |
 | `templates/analysis-questions.schema.json` | the output schema of the analysis agent |
 | `scripts/calendar.py` | the date and calendar blocks helper |
 

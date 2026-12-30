@@ -4,6 +4,21 @@ All notable changes to prompt-clarifier are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.9.2] — 2026-12-30
+
+### Removed
+
+- `references/zecaro-project.md` (the project-specific domain dossier) and its pointers in
+  `SKILL.md` and `docs/HOW-IT-WORKS.md`: the public package carries no project-specific data.
+
+### Changed
+
+- Author and copyright: `Stanislav Pilipenko` in `SKILL.md` and `NOTICE` (was the `stasu` handle).
+- `references/acceptance.md`: the example in "What is not a violation" uses a neutral
+  `<home>/...` path instead of a Windows user path.
+- `CHANGELOG.md`: the relative link to `stages.md` in the 0.7.8 note points to the real file.
+- CI: `workflow_dispatch` added so the checks can be re-run by hand.
+
 ## [0.9.1] — 2026-12-30
 
 ### Added
@@ -136,7 +151,7 @@ Entries as they were recorded in `SKILL.md` up to 0.8.0; the history is maintain
 - 0.7.5 - 2026-11-28: rule 27 sharpened and rule 37 added - a rule about how to fill the output (what a column holds, where a placeholder goes, what counts as a result) is added content and needs its own numbered assumption and values row; a values row's source is an answer, a default, a fact, a computation or a numbered assumption, never the assembly brief ("assembly brief"). Acceptance check 4 and the source list treat a brief citation as no source. Both independent checkers flagged the same two rows in one assembly (rule 29).
 - 0.7.6 - 2026-11-28: rule 36 extended - the "if otherwise" line of a timeframe question also uses the computed dates or qualitative wording; a bare duration there is a defect. Acceptance check 2, stages stage 3 and the SKILL.md stage-3 line say so. From step-10 attempt 10 (vhod-04): Q8's "if otherwise" carried "with a one-month deadline" and "with a six-month deadline"; the internal 4b/5 passes missed it and the independent acceptor blocked the handover.
 - 0.7.7 - 2026-11-29: rules 38-39 and three sharpenings, from the office-move run (vhod-06). Rule 38: a placeholder is inserted verbatim - no case ending or declension ("in the city of [city]", not "in the [city]"), otherwise it stops matching the assumption and the values row. Rule 39: a checker continuation that ends interrupted/timed_out is not a verdict - the partial text is the earlier answer; re-run with a fresh agent and name the interruption. Rule 20: a values row that enumerates a list from an assumption keeps every item - a shortened list under the same count contradicts its source. Rule 28: a cross-reference inside an assumption must resolve at the place it names (a claimed "link in row 13" needs the link in row 13). Rule 33: a range crossing the year boundary carries the year on both ends («28.12.2026–03.01.2027»); a single trailing year moves the start by a year.
-- 0.7.8 - 2026-11-29: step 11 - the skill is an orchestrator: the stage map with per-stage acceptance lives in [stages](references/stages.md) and runs from this chat in order, at most 3 rounds per stage then the person. The skill does not run on a schedule; the input is the prompt text or path named in the request. Before a run it collects a feedback line from runs/journal.md (runs, accepted without edits, average rework). Limit per run $0.02 (estimate); the result goes to the chat and artifacts/<date>-<topic>/.
+- 0.7.8 - 2026-11-29: step 11 - the skill is an orchestrator: the stage map with per-stage acceptance lives in [stages](prompt-clarifier/references/stages.md) and runs from this chat in order, at most 3 rounds per stage then the person. The skill does not run on a schedule; the input is the prompt text or path named in the request. Before a run it collects a feedback line from runs/journal.md (runs, accepted without edits, average rework). Limit per run $0.02 (estimate); the result goes to the chat and artifacts/<date>-<topic>/.
 - 0.7.9 - 2026-11-29: step 12 - the regular review is built in: weekly on Monday 10:00 (UTC+3), a separate agent on the strongest model, figures from runs/journal.md (rework per task, accepted without edits, runs, time, cost), best and worst, market check, at most 3 changes with evidence; no history - skipped; the report goes to runs/razbor-<date>.md and this chat; the person decides.
 - 0.7.10 - 2026-11-29: the regular review runs on Monday 7:00 (UTC+3), not 10:00 - the person's choice.
 - 0.7.11 - 2026-11-29: run limit raised from $0.02 to $0.10 after the first review (measured max $0.10, average $0.051 over 16 runs); cache-stable prefix and off-peak runs noted. Target for the next 10 runs: average $0.03-0.035. From `runs/review-2026-11-29.md`, item 2.

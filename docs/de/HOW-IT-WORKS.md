@@ -31,7 +31,6 @@
 | `references/acceptance.md` | die Abnahmeregeln für den unabhängigen Abnehmer |
 | `references/samples.md` | Techniken, die aus offenen Projekten übernommen wurden, und warum sie funktionieren |
 | `references/harnesses.md` | die Ports jedes Harness: Ask-Tools, Delegation, Ergebnisabbildung, Grenzen, Installationsordner |
-| `references/zecaro-project.md` | ein Beispiel-Domänendossier für eine Projektfamilie |
 | `templates/analysis-questions.schema.json` | das Ausgabeschema des Analyse-Agenten |
 | `scripts/calendar.py` | das Hilfsskript für Datums- und Kalenderblöcke |
 

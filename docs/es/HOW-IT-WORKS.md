@@ -31,7 +31,6 @@
 | `references/acceptance.md` | las reglas de aceptación para el aceptador independiente |
 | `references/samples.md` | técnicas tomadas de proyectos abiertos y por qué funcionan |
 | `references/harnesses.md` | los puertos de cada harness: herramientas de preguntas, delegación, correspondencia de resultados, límites, carpetas de instalación |
-| `references/zecaro-project.md` | un expediente de dominio de ejemplo para una familia de proyectos |
 | `templates/analysis-questions.schema.json` | el esquema de salida del agente de análisis |
 | `scripts/calendar.py` | el ayudante de bloques de fecha y calendario |
 
