@@ -36,11 +36,11 @@
 
 ## Diario y revisión periódica
 
-Cada ejecución añade una entrada a `runs/journal.md` con un formato fijo (versión de la skill, entrada, resultado, delegación, aceptación, coste por etapa, ediciones de la persona, coste total, tiempo). Una revisión semanal lee el diario y `artifacts/` y escribe un informe en `runs/review-<YYYY-MM-DD>.md` con cifras, las mejores y las peores ejecuciones, noticias del mercado y como máximo 3 cambios respaldados por evidencia.
+Cada ejecución añade una entrada a `runs/journal.md` con un formato fijo (versión de la skill, entrada, resultado, delegación, aceptación, ediciones de la persona, tiempo). Una revisión semanal lee el diario y `artifacts/` y escribe un informe en `runs/review-<YYYY-MM-DD>.md` con cifras, las mejores y las peores ejecuciones, noticias del mercado y como máximo 3 cambios respaldados por evidencia.
 
-## Presupuesto
+## Claves
 
-Una ejecución cuesta unos $0,0065 en el pico según los precios de DeepSeek a 2026-11-25; con el modo de razonamiento supón x2–3. El límite por ejecución es de $0,10 (estimación; máximo medido $0,10, media $0,051 en 16 ejecuciones). Las claves las gestiona el harness, no la skill (Hermes `hermes auth`; Claude Code inicio de sesión o `ANTHROPIC_API_KEY`; Codex inicio de sesión o `OPENAI_API_KEY`; DeepSeek Harness y ZCode su propio inicio de sesión; OpenClaw claves de proveedor en su configuración) y nunca se imprimen. El coste solo se indica cuando el harness lo informa; si no, se marca como estimación.
+Las claves las gestiona el harness, no la skill (Hermes `hermes auth`; Claude Code inicio de sesión o `ANTHROPIC_API_KEY`; Codex inicio de sesión o `OPENAI_API_KEY`; DeepSeek Harness y ZCode su propio inicio de sesión; OpenClaw claves de proveedor en su configuración) y nunca se imprimen.
 
 ## Reglas y honestidad
 

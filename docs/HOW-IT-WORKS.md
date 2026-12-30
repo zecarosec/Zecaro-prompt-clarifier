@@ -36,11 +36,11 @@
 
 ## Journal and regular review
 
-Every run appends an entry to `runs/journal.md` in a fixed format (skill version, input, result, delegation, acceptance, per-stage cost, person's edits, total cost, time). A weekly review reads the journal and `artifacts/` and writes a report to `runs/review-<YYYY-MM-DD>.md` with figures, best and worst runs, market news and at most 3 evidence-backed changes.
+Every run appends an entry to `runs/journal.md` in a fixed format (skill version, input, result, delegation, acceptance, person's edits, time). A weekly review reads the journal and `artifacts/` and writes a report to `runs/review-<YYYY-MM-DD>.md` with figures, best and worst runs, market news and at most 3 evidence-backed changes.
 
-## Budget
+## Keys
 
-A run costs about $0.0065 at peak by DeepSeek prices as of 2026-11-25; with thinking mode assume x2–3. The limit per run is $0.10 (estimate; measured max $0.10, average $0.051 over 16 runs). Keys are managed by the harness (Hermes `hermes auth`; Claude Code login or `ANTHROPIC_API_KEY`; Codex login or `OPENAI_API_KEY`; DeepSeek Harness and ZCode sign-in; OpenClaw provider keys in its config) and are never printed. Cost is reported only when the harness reports it; otherwise it is marked an estimate.
+Keys are managed by the harness (Hermes `hermes auth`; Claude Code login or `ANTHROPIC_API_KEY`; Codex login or `OPENAI_API_KEY`; DeepSeek Harness and ZCode sign-in; OpenClaw provider keys in its config) and are never printed.
 
 ## Rules and honesty
 

@@ -2,7 +2,7 @@
 name: prompt-clarifier
 description: "Check a draft prompt before an agent runs it: 4 criteria, clarifying questions, assumptions, confirmation. Use when the person says 'clarify this prompt', 'check my prompt', 'turn this into an agent task', «уточни задачу», «проверь мой промпт», «уточни промпт», or /prompt-clarifier."
 when_to_use: "Trigger phrases: 'check my prompt', 'clarify this prompt', 'clarify my prompt', 'clarify the task', 'clarify it', 'improve this prompt', 'refine this prompt', 'turn this into an agent task', 'write a task for an agent', 'help me think this through', 'is my prompt clear?', 'did I phrase this task right?'; Deutsch: «prüfe meinen Prompt», «kläre diese Aufgabe», «formuliere das für einen Agenten»; Français: «vérifie mon prompt», «clarifie cette demande», «formule ça pour un agent»; Español: «revisa mi prompt», «aclara esta tarea», «formula esto para un agente»; Italiano: «controlla il mio prompt», «chiarisci questa richiesta», «formula questo per un agente»; Русский: «уточни», «уточни задачу», «подумай как», «проверь мой промпт», «уточни промпт», «сформулируй задачу для агента», «правильно ли я поставил задачу». Not for: a complete request the person just wants executed."
-version: "0.9.3"
+version: "0.10.0"
 author: "Stanislav Pilipenko"
 license: "Apache-2.0"
 metadata:
@@ -191,9 +191,8 @@ When the run is accepted and executed and the person sends a follow-up change to
 
 Check coverage before adding: grep the delivered document for the requirement's key terms, name what already covers it (often only part - returns existed at gate level but no role-level rule) and what does not; then append a new numbered section instead of rewriting old ones. When a section is added, update the document's own reading guide (the "How to read the regulation" bullet list) and any enumerating intro so the section list stays complete, add a cross-reference from the paragraph that states the rule (e.g. the stage-scheme intro), and if the new term collides with an existing one (a project knowledge base versus the product knowledge base the support role keeps), add a one-line note that separates them. Repeat follow-ups follow the same path.
 
-## Budget and authority
+## Authority
 
-- Per result: no money price; a run on DeepSeek costs about $0.0065 at peak by DeepSeek prices as of 2026-11-25; with thinking mode assume x2-3. Limit per run: $0.10 (estimate; measured max $0.10, average $0.051 over 16 runs on 22-29.11.2026). On another model or harness report cost only when the harness reports it, and mark it "estimate" (rule 15). Keep the context prefix stable for cache hits and run outside DeepSeek peak windows when possible. Exceeding the build budget - stop and ask.
 - Keys are managed by the harness, not by this skill (Hermes: `hermes auth` with `DEEPSEEK_API_KEY`; Claude Code: its login or `ANTHROPIC_API_KEY`; Codex: `codex login` or `OPENAI_API_KEY`; DeepSeek Harness and ZCode: their sign-in). Never read or print their values.
 - People's data: only anonymised, may go to a cloud model.
 - Forbidden without an explicit yes: publishing, sending to people, deleting, paying, installing software and connections, creating schedules, changing shell settings.
@@ -209,9 +208,9 @@ Every run is an entry appended to `runs/journal.md`; never edit earlier entries.
     Result:
     Delegation: analysis - separate agent / not delegated (reason); re-check - ...; acceptance - ...
     Acceptance: accepted / rework / needs the person, round N of 3 / not run (reason)
-    Per stage: stage - cost, person's edits
+    Per stage: stage - person's edits
     Person's edits: none / which
-    Total cost: ; time:
+    Time:
 
 Field labels stay in English so all runs read the same; write the values in English too - the journal is the skill's own record.
 
@@ -223,7 +222,7 @@ Append from Python in append mode with `newline=''` and write the block as a lea
 
 Weekly, Monday 2:00 (UTC+0), by a separate agent on the strongest model, where the harness can schedule it (Hermes cron; a scheduled task or an external cron elsewhere; otherwise started by the person). Every pass produces its own report:
 
-1. Figures for the period against the previous period and the baseline from step 2: rework count per task (target ≤2), share of results accepted without edits, number of runs, run time and cost (estimate). Source - `runs/journal.md` and `artifacts/`.
+1. Figures for the period against the previous period and the baseline from step 2: rework count per task (target ≤2), share of results accepted without edits, number of runs, run time. Source - `runs/journal.md` and `artifacts/`.
 2. Best and worst runs, what differs between them, hypotheses for the causes.
 3. What appeared on the market: ready-made skills and repositories, new model versions, new integrations, cheaper prices.
 4. At most 3 changes, the ones that move the figures most. Every change carries evidence: who adopted it, what happened, which measurements. No evidence - deep research or a "not proven" mark.

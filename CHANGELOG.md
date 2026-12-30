@@ -4,6 +4,22 @@ All notable changes to Zecaro prompt clarifier are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.10.0] — 2026-12-30
+
+### Removed
+
+- Money cost accounting: the budget paragraph in `SKILL.md` (DeepSeek $0.0065/run, the $0.10
+  limit, cache/off-peak note), the journal fields `Per stage: … cost` and `Total cost:`, the cost
+  figure in the weekly review, the `money cap` phrase in `acceptance.md`, and the `## Budget`
+  section of `docs/HOW-IT-WORKS.md` (six languages; the section is renamed `Keys` and keeps only the
+  harness-managed keys note).
+
+### Changed
+
+- Rule 15: instead of "mark the cost estimate" it forbids money figures: the skill does not track
+  spend; the journal records time, not money.
+- `SKILL.md`: section `Budget and authority` renamed `Authority`.
+
 ## [0.9.3] — 2026-12-30
 
 ### Changed

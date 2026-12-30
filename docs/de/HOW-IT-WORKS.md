@@ -36,11 +36,11 @@
 
 ## Journal und regelmäßige Durchsicht
 
-Jeder Durchlauf hängt einen Eintrag in festem Format an `runs/journal.md` an (Skill-Version, Eingabe, Ergebnis, Delegation, Abnahme, Kosten pro Stufe, Änderungen durch die Person, Gesamtkosten, Zeit). Eine wöchentliche Durchsicht liest das Journal und `artifacts/` und schreibt einen Bericht nach `runs/review-<YYYY-MM-DD>.md` mit Zahlen, den besten und schlechtesten Durchläufen, Marktnachrichten und höchstens 3 mit Belegen gestützten Änderungen.
+Jeder Durchlauf hängt einen Eintrag in festem Format an `runs/journal.md` an (Skill-Version, Eingabe, Ergebnis, Delegation, Abnahme, Änderungen durch die Person, Zeit). Eine wöchentliche Durchsicht liest das Journal und `artifacts/` und schreibt einen Bericht nach `runs/review-<YYYY-MM-DD>.md` mit Zahlen, den besten und schlechtesten Durchläufen, Marktnachrichten und höchstens 3 mit Belegen gestützten Änderungen.
 
-## Budget
+## Schlüssel
 
-Ein Durchlauf kostet etwa $0.0065 zur Spitzenzeit zu DeepSeek-Preisen mit Stand 2026-11-25; im Denkmodus rechnen Sie mit x2–3. Die Grenze pro Durchlauf liegt bei $0.10 (Schätzung; gemessenes Maximum $0.10, Durchschnitt $0.051 über 16 Durchläufe). Schlüssel verwaltet das Harness, nicht der Skill (Hermes `hermes auth`; Claude Code Login oder `ANTHROPIC_API_KEY`; Codex Login oder `OPENAI_API_KEY`; DeepSeek Harness und ZCode eigener Login; OpenClaw Provider-Schlüssel in seiner Konfiguration), und sie werden nie ausgegeben. Kosten werden nur genannt, wenn das Harness sie meldet; sonst gelten sie als Schätzung.
+Schlüssel verwaltet das Harness, nicht der Skill (Hermes `hermes auth`; Claude Code Login oder `ANTHROPIC_API_KEY`; Codex Login oder `OPENAI_API_KEY`; DeepSeek Harness und ZCode eigener Login; OpenClaw Provider-Schlüssel in seiner Konfiguration), und sie werden nie ausgegeben.
 
 ## Regeln und Ehrlichkeit
 

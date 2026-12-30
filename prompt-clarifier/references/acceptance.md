@@ -74,7 +74,7 @@ When the pass runs after execution (rule 55), the handover file must itself carr
 - Needs the person: the rules cannot decide, an expert is needed, or rounds ran out.
 
 ## Rounds
-At most 3. After the last round, on the same violation twice in a row, or when the money cap is hit - stop and message the person.
+At most 3. After the last round or on the same violation twice in a row - stop and message the person.
 
 ## Message to the person
 Zecaro prompt clarifier: result not accepted after [N] rounds.
